@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-telemetry-collector
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-telemetry-collector
+    app.kubernetes.io/tier: TIER-2
+    app.kubernetes.io/team: secops
+  annotations:
+    owner.email: "morgan.kim@example.org"
+    repo.vcs.url: "git://github.com/org/svc-telemetry-collector.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-telemetry-collector
+  template:
+    metadata:
+      labels:
+        app: svc-telemetry-collector
+    spec:
+      containers:
+      - name: telemetry-collector
+        image: registry.internal.org/svc-telemetry-collector:v1.4.21
+        ports:
+        - containerPort: 3000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-telemetry-collector"
+        - name: TEAM
+          value: "secops"

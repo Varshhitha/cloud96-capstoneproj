@@ -1,0 +1,11 @@
+commit 02f5a63e0c0f8c93d7332c8c4bde59d094d24862
+Author: quinn.moreau@example.org
+Date:   2026-04-02T16:00:00+00:00
+
+    feat(ledger): commit #1
+
+commit c7ab70c85858ee2a72de62a3257d51d6cd7a8577
+Author: quinn.moreau@example.org
+Date:   2026-01-18T00:00:00+00:00
+
+    initial repository setup for svc-ledger

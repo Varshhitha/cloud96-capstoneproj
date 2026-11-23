@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-etl-pipeline
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-etl-pipeline
+    app.kubernetes.io/tier: TIER-1
+    app.kubernetes.io/team: data-eng
+  annotations:
+    owner.email: "logan.gomez@example.org"
+    repo.vcs.url: "git://github.com/org/svc-etl-pipeline.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-etl-pipeline
+  template:
+    metadata:
+      labels:
+        app: svc-etl-pipeline
+    spec:
+      containers:
+      - name: etl-pipeline
+        image: registry.internal.org/svc-etl-pipeline:v1.2.23
+        ports:
+        - containerPort: 3000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-etl-pipeline"
+        - name: TEAM
+          value: "data-eng"

@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-alertmanager
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-alertmanager
+    app.kubernetes.io/tier: TIER-2
+    app.kubernetes.io/team: core-commerce
+  annotations:
+    owner.email: "casey.nakamura@example.org"
+    repo.vcs.url: "git://github.com/org/svc-alertmanager.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-alertmanager
+  template:
+    metadata:
+      labels:
+        app: svc-alertmanager
+    spec:
+      containers:
+      - name: alertmanager
+        image: registry.internal.org/svc-alertmanager:v1.0.25
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-alertmanager"
+        - name: TEAM
+          value: "core-commerce"

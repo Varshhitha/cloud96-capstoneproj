@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-pricing
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-pricing
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: data-eng
+  annotations:
+    owner.email: "logan.gomez@example.org"
+    repo.vcs.url: "git://github.com/org/svc-pricing.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-pricing
+  template:
+    metadata:
+      labels:
+        app: svc-pricing
+    spec:
+      containers:
+      - name: pricing
+        image: registry.internal.org/svc-pricing:v1.3.7
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-pricing"
+        - name: TEAM
+          value: "data-eng"

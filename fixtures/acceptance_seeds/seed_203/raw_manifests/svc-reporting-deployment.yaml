@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-reporting
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-reporting
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: core-commerce
+  annotations:
+    owner.email: "sam.popov@example.org"
+    repo.vcs.url: "git://github.com/org/svc-reporting.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-reporting
+  template:
+    metadata:
+      labels:
+        app: svc-reporting
+    spec:
+      containers:
+      - name: reporting
+        image: registry.internal.org/svc-reporting:v1.9.13
+        ports:
+        - containerPort: 9090
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-reporting"
+        - name: TEAM
+          value: "core-commerce"

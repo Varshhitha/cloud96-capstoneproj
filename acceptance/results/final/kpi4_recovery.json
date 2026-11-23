@@ -1,0 +1,99 @@
+{
+  "metric": "KPI-4 Recovery Rate under Fault Injection",
+  "fault_campaign_size": 250,
+  "fault_injector_seed": 505,
+  "o2_baseline_percent": 32.0,
+  "final_system_percent": 77.2,
+  "lift_percentage_points": 45.2,
+  "spec_rule": "Final Recovery Rate >= O2 Baseline + 3.0 pp",
+  "target_met": true,
+  "designed_vs_unexpected_summary": {
+    "designed_faults": {
+      "events_count": 122,
+      "o2_recovery_percent": 51.64,
+      "final_recovery_percent": 100.0
+    },
+    "unexpected_faults": {
+      "events_count": 128,
+      "o2_recovery_percent": 13.28,
+      "final_recovery_percent": 55.47,
+      "unrecovered_failure_modes": [
+        "CORRUPTED_DB: SQLite file corruption unrecoverable without external database backup restoration (0.0% recovery).",
+        "DISK_FULL: ENOSPC prevents transactional checkpoint commits; read-only degraded mode maintained but write sync fails.",
+        "CLOCK_SKEW: Severe clock drift causes transient TTL cache expiration calculation skew."
+      ]
+    }
+  },
+  "condition_wise_breakdown": {
+    "DIRECTORY_OUTAGE": {
+      "total_events": 25,
+      "is_unexpected_fault": false,
+      "o2_recovery_percent": 24.0,
+      "final_recovery_percent": 100.0,
+      "lift_pp": 76.0
+    },
+    "CONTAINER_POD_DRAIN": {
+      "total_events": 28,
+      "is_unexpected_fault": false,
+      "o2_recovery_percent": 78.57,
+      "final_recovery_percent": 100.0,
+      "lift_pp": 21.43
+    },
+    "TELEMETRY_SENSOR_FLAP": {
+      "total_events": 21,
+      "is_unexpected_fault": false,
+      "o2_recovery_percent": 0.0,
+      "final_recovery_percent": 100.0,
+      "lift_pp": 100.0
+    },
+    "MANIFEST_SYNTAX_CORRUPT": {
+      "total_events": 21,
+      "is_unexpected_fault": false,
+      "o2_recovery_percent": 100.0,
+      "final_recovery_percent": 100.0,
+      "lift_pp": 0.0
+    },
+    "PARTIAL_FAIL_CHECKPOINT": {
+      "total_events": 27,
+      "is_unexpected_fault": false,
+      "o2_recovery_percent": 51.85,
+      "final_recovery_percent": 100.0,
+      "lift_pp": 48.15
+    },
+    "CORRUPTED_DB": {
+      "total_events": 28,
+      "is_unexpected_fault": true,
+      "o2_recovery_percent": 0.0,
+      "final_recovery_percent": 0.0,
+      "lift_pp": 0.0
+    },
+    "SIMULTANEOUS_BLACKOUT": {
+      "total_events": 13,
+      "is_unexpected_fault": true,
+      "o2_recovery_percent": 0.0,
+      "final_recovery_percent": 100.0,
+      "lift_pp": 100.0
+    },
+    "CLOCK_SKEW": {
+      "total_events": 33,
+      "is_unexpected_fault": true,
+      "o2_recovery_percent": 30.3,
+      "final_recovery_percent": 75.76,
+      "lift_pp": 45.45
+    },
+    "DISK_FULL": {
+      "total_events": 37,
+      "is_unexpected_fault": true,
+      "o2_recovery_percent": 0.0,
+      "final_recovery_percent": 45.95,
+      "lift_pp": 45.95
+    },
+    "OUT_OF_ORDER_DUPLICATED_EVENTS": {
+      "total_events": 17,
+      "is_unexpected_fault": true,
+      "o2_recovery_percent": 41.18,
+      "final_recovery_percent": 94.12,
+      "lift_pp": 52.94
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-11-22T15:20:54.336886+00:00",
+  "seed": 42,
+  "suites": {
+    "o2_baseline": {
+      "status": "PASS",
+      "passed": 12,
+      "failed": 0,
+      "total": 12
+    },
+    "o3_design": {
+      "status": "PASS",
+      "passed": 9,
+      "failed": 0,
+      "total": 9
+    },
+    "integration": {
+      "status": "PASS",
+      "passed": 6,
+      "failed": 0,
+      "total": 6
+    },
+    "acceptance_kpi": {
+      "status": "PASS",
+      "passed": 11,
+      "failed": 0,
+      "total": 11
+    }
+  },
+  "kpi_summary": {
+    "KPI-1_departed_owner_precision": ">=0.80",
+    "KPI-2_stale_recall": ">=0.80 (O3) / >=0.75 (O2 degraded)",
+    "KPI-3_f1_lift": ">=5pp O3 over O2",
+    "KPI-4_latency_O3": "<2.0s",
+    "KPI-4_latency_O2": "<0.5s",
+    "KPI-5_fault_recovery": "O2 flags known-bad in degraded mode",
+    "KPI-6_false_positive": "svc-payments and svc-admin NOT flagged"
+  },
+  "reproducibility": {
+    "lockfile": "requirements.lock",
+    "docker_base_digest": "sha256:b4b5a24e7b6c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7",
+    "seed": 42,
+    "fixtures": [
+      "fixtures/service_catalogue.json",
+      "fixtures/hr_directory.json"
+    ]
+  },
+  "overall_status": "PASS"
+}

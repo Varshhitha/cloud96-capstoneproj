@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-document-indexer
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-document-indexer
+    app.kubernetes.io/tier: TIER-1
+    app.kubernetes.io/team: data-eng
+  annotations:
+    owner.email: "dana.patel@example.org"
+    repo.vcs.url: "git://github.com/org/svc-document-indexer.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-document-indexer
+  template:
+    metadata:
+      labels:
+        app: svc-document-indexer
+    spec:
+      containers:
+      - name: document-indexer
+        image: registry.internal.org/svc-document-indexer:v1.6.20
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-document-indexer"
+        - name: TEAM
+          value: "data-eng"

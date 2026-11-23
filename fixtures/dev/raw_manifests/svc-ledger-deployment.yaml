@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-ledger
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-ledger
+    app.kubernetes.io/tier: TIER-2
+    app.kubernetes.io/team: observability
+  annotations:
+    owner.email: "rowan.yilmaz@example.org"
+    repo.vcs.url: "git://github.com/org/svc-ledger.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-ledger
+  template:
+    metadata:
+      labels:
+        app: svc-ledger
+    spec:
+      containers:
+      - name: ledger
+        image: registry.internal.org/svc-ledger:v1.0.17
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-ledger"
+        - name: TEAM
+          value: "observability"

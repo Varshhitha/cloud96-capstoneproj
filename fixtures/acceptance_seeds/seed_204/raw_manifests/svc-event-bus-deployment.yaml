@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-event-bus
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-event-bus
+    app.kubernetes.io/tier: TIER-2
+    app.kubernetes.io/team: search-ai
+  annotations:
+    owner.email: "nico.zhang@example.org"
+    repo.vcs.url: "git://github.com/org/svc-event-bus.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-event-bus
+  template:
+    metadata:
+      labels:
+        app: svc-event-bus
+    spec:
+      containers:
+      - name: event-bus
+        image: registry.internal.org/svc-event-bus:v1.8.13
+        ports:
+        - containerPort: 9090
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-event-bus"
+        - name: TEAM
+          value: "search-ai"

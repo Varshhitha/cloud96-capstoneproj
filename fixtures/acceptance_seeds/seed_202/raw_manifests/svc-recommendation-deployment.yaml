@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-recommendation
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-recommendation
+    app.kubernetes.io/tier: TIER-1
+    app.kubernetes.io/team: observability
+  annotations:
+    owner.email: "rowan.yilmaz@example.org"
+    repo.vcs.url: "git://github.com/org/svc-recommendation.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-recommendation
+  template:
+    metadata:
+      labels:
+        app: svc-recommendation
+    spec:
+      containers:
+      - name: recommendation
+        image: registry.internal.org/svc-recommendation:v1.5.12
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-recommendation"
+        - name: TEAM
+          value: "observability"

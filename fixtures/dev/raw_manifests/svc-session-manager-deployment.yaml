@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-session-manager
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-session-manager
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: core-commerce
+  annotations:
+    owner.email: "sam.popov@example.org"
+    repo.vcs.url: "git://github.com/org/svc-session-manager.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-session-manager
+  template:
+    metadata:
+      labels:
+        app: svc-session-manager
+    spec:
+      containers:
+      - name: session-manager
+        image: registry.internal.org/svc-session-manager:v1.5.9
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-session-manager"
+        - name: TEAM
+          value: "core-commerce"

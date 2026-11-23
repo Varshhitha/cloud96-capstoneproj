@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-subscription
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-subscription
+    app.kubernetes.io/tier: TIER-2
+    app.kubernetes.io/team: search-ai
+  annotations:
+    owner.email: "finley.dubois@example.org"
+    repo.vcs.url: "git://github.com/org/svc-subscription.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-subscription
+  template:
+    metadata:
+      labels:
+        app: svc-subscription
+    spec:
+      containers:
+      - name: subscription
+        image: registry.internal.org/svc-subscription:v1.0.14
+        ports:
+        - containerPort: 3000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-subscription"
+        - name: TEAM
+          value: "search-ai"

@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-audit-log
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-audit-log
+    app.kubernetes.io/tier: TIER-2
+    app.kubernetes.io/team: secops
+  annotations:
+    owner.email: "morgan.kim@example.org"
+    repo.vcs.url: "git://github.com/org/svc-audit-log.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-audit-log
+  template:
+    metadata:
+      labels:
+        app: svc-audit-log
+    spec:
+      containers:
+      - name: audit-log
+        image: registry.internal.org/svc-audit-log:v1.9.7
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-audit-log"
+        - name: TEAM
+          value: "secops"

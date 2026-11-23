@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-transcoder
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-transcoder
+    app.kubernetes.io/tier: TIER-2
+    app.kubernetes.io/team: payments
+  annotations:
+    owner.email: "riley.novak@example.org"
+    repo.vcs.url: "git://github.com/org/svc-transcoder.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-transcoder
+  template:
+    metadata:
+      labels:
+        app: svc-transcoder
+    spec:
+      containers:
+      - name: transcoder
+        image: registry.internal.org/svc-transcoder:v1.5.22
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-transcoder"
+        - name: TEAM
+          value: "payments"

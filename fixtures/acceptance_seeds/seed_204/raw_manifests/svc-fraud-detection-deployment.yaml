@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-fraud-detection
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-fraud-detection
+    app.kubernetes.io/tier: TIER-1
+    app.kubernetes.io/team: secops
+  annotations:
+    owner.email: "val.schmidt@example.org"
+    repo.vcs.url: "git://github.com/org/svc-fraud-detection.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-fraud-detection
+  template:
+    metadata:
+      labels:
+        app: svc-fraud-detection
+    spec:
+      containers:
+      - name: fraud-detection
+        image: registry.internal.org/svc-fraud-detection:v1.4.19
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-fraud-detection"
+        - name: TEAM
+          value: "secops"

@@ -1,0 +1,15 @@
+# Backstage Source-to-Claim Map
+
+**Reference System:** Backstage by Spotify (github.com/backstage/backstage)  
+**Access Date:** 2026-11-22  
+**Purpose:** Ground CLOUD-96 claims in Backstage's public architectural concepts, documentation, and limitations.
+
+| Claim ID | CLOUD-96 Claim | Backstage Reference Component | Source URL | Verification Status | Notes & Differentiation |
+|---|---|---|---|---|---|
+| **SC-01** | Software catalogues rely primarily on static declaration files (`catalog-info.yaml`). | Backstage Software Catalog Core Model | `https://backstage.io/docs/features/software-catalog/descriptor-format` (accessed 2026-11-22) | **Verified** | Backstage entities require explicit YAML descriptors stored in repo root (`apiVersion: backstage.io/v1alpha1`). |
+| **SC-02** | Ownership attribution in Backstage is declared statically via `spec.owner` pointing to User or Group entities. | Catalog Descriptor `spec.owner` | `https://backstage.io/docs/features/software-catalog/descriptor-format#specowner-required` (accessed 2026-11-22) | **Verified** | If the specified owner leaves or transfers, the entity remains pointing to the stale ref until manually edited. |
+| **SC-03** | Orphan and stale entities persist in Backstage when underlying services are retired without deleting YAML manifests. | Backstage Issue #3895 & Orphan Entity Docs | `https://backstage.io/docs/features/software-catalog/life-of-an-entity` (accessed 2026-11-22) | **Verified** | Backstage removes entities only when the location/URL becomes 404 or unreadable; retired runtime pods with lingering YAML remain in catalogue. |
+| **SC-04** | Backstage Catalog Processors perform read-and-emit but do not actively probe runtime ingress traffic for liveness. | Catalog Processor Architecture | `https://backstage.io/docs/features/software-catalog/external-integrations` (accessed 2026-11-22) | **Verified** | Standard processors parse static locations. Traffic-based ghost detection requires external custom plugins. |
+| **SC-05** | Ownership transfers require manual PR merges across distributed repositories. | GitOps Workflow for catalog-info | `https://backstage.io/docs/features/software-catalog/` (accessed 2026-11-22) | **Verified** | CLOUD-96 O4 introduces automated successor suggestions and review workflows to bridge this operational gap. |
+| **SC-06** | Real-time directory sync can fail, leaving portals unresponsive without resilient degraded modes. | Backstage Catalog Graph & LDAP Provider | `https://backstage.io/docs/integrations/ldap/org` (accessed 2026-11-22) | **Verified** | CLOUD-96 O4 provides a strict degraded mode labeling status as `UNKNOWN` or serving last-known-verified with age. |
+| **SC-07** | Automated derivation from raw git logs and K8s manifests eliminates the cold-start burden of adopting Backstage. | Backstage Catalog Ingestion Plugins | Unverified in core Backstage | **Unverified** | Backstage provides entity providers, but raw heuristic derivation across uncurated repos is not a default out-of-the-box feature. |

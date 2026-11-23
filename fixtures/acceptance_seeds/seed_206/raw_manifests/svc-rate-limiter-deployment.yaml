@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-rate-limiter
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-rate-limiter
+    app.kubernetes.io/tier: TIER-1
+    app.kubernetes.io/team: platform
+  annotations:
+    owner.email: "quinn.moreau@example.org"
+    repo.vcs.url: "git://github.com/org/svc-rate-limiter.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-rate-limiter
+  template:
+    metadata:
+      labels:
+        app: svc-rate-limiter
+    spec:
+      containers:
+      - name: rate-limiter
+        image: registry.internal.org/svc-rate-limiter:v1.1.6
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-rate-limiter"
+        - name: TEAM
+          value: "platform"

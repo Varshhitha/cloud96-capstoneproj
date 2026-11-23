@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-pdf-generator
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-pdf-generator
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: search-ai
+  annotations:
+    owner.email: "finley.dubois@example.org"
+    repo.vcs.url: "git://github.com/org/svc-pdf-generator.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-pdf-generator
+  template:
+    metadata:
+      labels:
+        app: svc-pdf-generator
+    spec:
+      containers:
+      - name: pdf-generator
+        image: registry.internal.org/svc-pdf-generator:v1.7.22
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-pdf-generator"
+        - name: TEAM
+          value: "search-ai"

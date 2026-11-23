@@ -1,0 +1,60 @@
+{
+  "employees": [
+    {
+      "email": "alice@example.com",
+      "name": "Alice Smith",
+      "status": "departed",
+      "departure_date": "2026-09-10",
+      "tenure_days": 1200
+    },
+    {
+      "email": "bob@example.com",
+      "name": "Bob Jones",
+      "status": "active",
+      "departure_date": null,
+      "tenure_days": 950
+    },
+    {
+      "email": "carol@example.com",
+      "name": "Carol White",
+      "status": "departed",
+      "departure_date": "2025-06-15",
+      "tenure_days": 730
+    },
+    {
+      "email": "dave@example.com",
+      "name": "Dave Brown",
+      "status": "active",
+      "departure_date": null,
+      "tenure_days": 400
+    },
+    {
+      "email": "eve@example.com",
+      "name": "Eve Davis",
+      "status": "active",
+      "departure_date": null,
+      "tenure_days": 1800
+    },
+    {
+      "email": "frank@example.com",
+      "name": "Frank Miller",
+      "status": "departed",
+      "departure_date": "2026-08-20",
+      "tenure_days": 540
+    },
+    {
+      "email": "grace@example.com",
+      "name": "Grace Wilson",
+      "status": "active",
+      "departure_date": null,
+      "tenure_days": 290
+    },
+    {
+      "email": "henry@example.com",
+      "name": "Henry Moore",
+      "status": "departed",
+      "departure_date": "2025-01-01",
+      "tenure_days": 2200
+    }
+  ]
+}

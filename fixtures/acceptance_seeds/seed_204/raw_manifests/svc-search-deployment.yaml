@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-search
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-search
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: core-commerce
+  annotations:
+    owner.email: "sam.popov@example.org"
+    repo.vcs.url: "git://github.com/org/svc-search.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-search
+  template:
+    metadata:
+      labels:
+        app: svc-search
+    spec:
+      containers:
+      - name: search
+        image: registry.internal.org/svc-search:v1.8.7
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-search"
+        - name: TEAM
+          value: "core-commerce"

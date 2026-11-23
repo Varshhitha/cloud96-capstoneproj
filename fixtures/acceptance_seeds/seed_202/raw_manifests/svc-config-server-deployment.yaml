@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-config-server
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-config-server
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: secops
+  annotations:
+    owner.email: "val.schmidt@example.org"
+    repo.vcs.url: "git://github.com/org/svc-config-server.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-config-server
+  template:
+    metadata:
+      labels:
+        app: svc-config-server
+    spec:
+      containers:
+      - name: config-server
+        image: registry.internal.org/svc-config-server:v1.1.8
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-config-server"
+        - name: TEAM
+          value: "secops"

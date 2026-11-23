@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: svc-catalog
+  description: Catalog Service
+  annotations:
+    backstage.io/managed-by-location: url:git://github.com/org/svc-catalog.git/blob/main/catalog-info.yaml
+spec:
+  type: service
+  lifecycle: deprecated
+  owner: payments
+  system: payments-domain

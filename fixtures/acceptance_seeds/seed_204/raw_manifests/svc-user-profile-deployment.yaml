@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-user-profile
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-user-profile
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: search-ai
+  annotations:
+    owner.email: "finley.dubois@example.org"
+    repo.vcs.url: "git://github.com/org/svc-user-profile.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-user-profile
+  template:
+    metadata:
+      labels:
+        app: svc-user-profile
+    spec:
+      containers:
+      - name: user-profile
+        image: registry.internal.org/svc-user-profile:v1.2.8
+        ports:
+        - containerPort: 9090
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-user-profile"
+        - name: TEAM
+          value: "search-ai"

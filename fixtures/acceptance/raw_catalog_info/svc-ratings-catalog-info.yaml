@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: svc-ratings
+  description: Ratings Service
+  annotations:
+    backstage.io/managed-by-location: url:git://github.com/org/svc-ratings.git/blob/main/catalog-info.yaml
+spec:
+  type: service
+  lifecycle: production
+  owner: core-commerce
+  system: core-commerce-domain

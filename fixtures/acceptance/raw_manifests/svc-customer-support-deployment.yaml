@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-customer-support
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-customer-support
+    app.kubernetes.io/tier: TIER-2
+    app.kubernetes.io/team: infra
+  annotations:
+    owner.email: "oakley.ivanov@example.org"
+    repo.vcs.url: "git://github.com/org/svc-customer-support.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-customer-support
+  template:
+    metadata:
+      labels:
+        app: svc-customer-support
+    spec:
+      containers:
+      - name: customer-support
+        image: registry.internal.org/svc-customer-support:v1.8.10
+        ports:
+        - containerPort: 3000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-customer-support"
+        - name: TEAM
+          value: "infra"

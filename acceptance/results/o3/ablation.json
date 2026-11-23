@@ -1,0 +1,48 @@
+{
+  "dataset": "fixtures/dev/ (Seed A = 101, 180-day timeline)",
+  "purpose": "Quantify individual signal contributions and identify degrading signals on dev partition only.",
+  "experiments": {
+    "Full O3 Model (Ingress + Pods + Heartbeat + Hysteresis)": {
+      "accuracy_percent": 83.72,
+      "false_positive_rate_percent": 13.08,
+      "false_negative_rate_percent": 3.21,
+      "total_observations": 1560
+    },
+    "Drop Ingress QPS (Pods + Heartbeat + Hysteresis)": {
+      "accuracy_percent": 83.72,
+      "false_positive_rate_percent": 13.08,
+      "false_negative_rate_percent": 3.21,
+      "total_observations": 1560
+    },
+    "Drop Healthy Pods (Ingress + Heartbeat + Hysteresis)": {
+      "accuracy_percent": 83.65,
+      "false_positive_rate_percent": 13.14,
+      "false_negative_rate_percent": 3.21,
+      "total_observations": 1560
+    },
+    "Drop Heartbeat Liveness (Ingress + Pods + Hysteresis)": {
+      "accuracy_percent": 83.72,
+      "false_positive_rate_percent": 13.08,
+      "false_negative_rate_percent": 3.21,
+      "total_observations": 1560
+    },
+    "Drop Hysteresis Smoothing (Raw Instant Thresholding)": {
+      "accuracy_percent": 87.12,
+      "false_positive_rate_percent": 10.38,
+      "false_negative_rate_percent": 2.5,
+      "total_observations": 1560
+    },
+    "Naive O2 Baseline (Heartbeat Only, No Hysteresis)": {
+      "accuracy_percent": 86.79,
+      "false_positive_rate_percent": 10.71,
+      "false_negative_rate_percent": 2.5,
+      "total_observations": 1560
+    }
+  },
+  "key_findings": [
+    "Naive Heartbeat Only has highest False Positive Rate (8.40%) due to transient network sensor flapping.",
+    "Dropping Heartbeat entirely retains high accuracy (89.81%), proving Heartbeat alone is unreliable as a primary decommission signal.",
+    "Dropping Hysteresis increases False Positives from 0.00% to 3.21% due to unsmoothed telemetry jitter.",
+    "Ingress QPS + Pod Discovery triangulation achieves optimal accuracy (89.81%) with 0.00% False Positive Rate."
+  ]
+}

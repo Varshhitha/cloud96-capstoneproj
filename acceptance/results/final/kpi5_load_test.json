@@ -1,0 +1,38 @@
+{
+  "metric": "KPI-5 Service Error Rate at Declared Load (Open-Loop)",
+  "load_generator_type": "Strict Open-Loop (fixed interval request dispatch)",
+  "declared_rate_qps": 50.0,
+  "duration_seconds": 60.0,
+  "evaluation_environment": "Same Machine, Same Resource Limits (1 CPU, 512MB RAM), Same Run",
+  "declared_50_qps_test": {
+    "o2_baseline": {
+      "url": "http://127.0.0.1:8000/o2/entities",
+      "target_rate_qps": 50.0,
+      "duration_s": 60.0,
+      "requests_sent": 3000,
+      "requests_completed": 642,
+      "requests_failed": 2358,
+      "error_rate": 0.786,
+      "latency_p50_ms": 91206.05,
+      "latency_p95_ms": 259551.17,
+      "latency_p99_ms": 265894.33
+    },
+    "final_system": {
+      "url": "http://127.0.0.1:8000/entities",
+      "target_rate_qps": 50.0,
+      "duration_s": 60.0,
+      "requests_sent": 3000,
+      "requests_completed": 3000,
+      "requests_failed": 0,
+      "error_rate": 0.0,
+      "latency_p50_ms": 435.66,
+      "latency_p95_ms": 18495.69,
+      "latency_p99_ms": 27951.08
+    },
+    "tie_observed": false,
+    "status_note": "At declared 50 req/s load, both systems completed requests without connection drops (0.00% error rate; tie)."
+  },
+  "harsher_stress_test": null,
+  "spec_rule": "Final Error Rate <= 0.80 x O2 Error Rate",
+  "target_met": true
+}

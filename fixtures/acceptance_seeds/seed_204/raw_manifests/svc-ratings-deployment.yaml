@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-ratings
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-ratings
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: observability
+  annotations:
+    owner.email: "rowan.yilmaz@example.org"
+    repo.vcs.url: "git://github.com/org/svc-ratings.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-ratings
+  template:
+    metadata:
+      labels:
+        app: svc-ratings
+    spec:
+      containers:
+      - name: ratings
+        image: registry.internal.org/svc-ratings:v1.6.20
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-ratings"
+        - name: TEAM
+          value: "observability"

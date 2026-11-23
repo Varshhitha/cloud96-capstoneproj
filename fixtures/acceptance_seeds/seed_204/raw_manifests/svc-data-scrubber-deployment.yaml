@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-data-scrubber
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-data-scrubber
+    app.kubernetes.io/tier: TIER-1
+    app.kubernetes.io/team: infra
+  annotations:
+    owner.email: "oakley.ivanov@example.org"
+    repo.vcs.url: "git://github.com/org/svc-data-scrubber.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-data-scrubber
+  template:
+    metadata:
+      labels:
+        app: svc-data-scrubber
+    spec:
+      containers:
+      - name: data-scrubber
+        image: registry.internal.org/svc-data-scrubber:v1.9.13
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-data-scrubber"
+        - name: TEAM
+          value: "infra"

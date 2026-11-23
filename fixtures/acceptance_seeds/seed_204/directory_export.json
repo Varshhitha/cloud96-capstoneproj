@@ -1,0 +1,280 @@
+{
+  "export_date": "2026-06-30T00:00:00+00:00",
+  "employees": [
+    {
+      "emp_id": "EMP-1001",
+      "name": "Alex Vance",
+      "email": "alex.vance@example.org",
+      "department": "platform",
+      "status": "ACTIVE",
+      "departure_day": null,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Team Lead"
+    },
+    {
+      "emp_id": "EMP-1002",
+      "name": "Blake Kovacs",
+      "email": "blake.kovacs@example.org",
+      "department": "payments",
+      "status": "DEPARTED",
+      "departure_day": 83,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Team Lead"
+    },
+    {
+      "emp_id": "EMP-1003",
+      "name": "Casey Nakamura",
+      "email": "casey.nakamura@example.org",
+      "department": "core-commerce",
+      "status": "DEPARTED",
+      "departure_day": 153,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Team Lead"
+    },
+    {
+      "emp_id": "EMP-1004",
+      "name": "Dana Patel",
+      "email": "dana.patel@example.org",
+      "department": "data-eng",
+      "status": "ACTIVE",
+      "departure_day": null,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Team Lead"
+    },
+    {
+      "emp_id": "EMP-1005",
+      "name": "Evan Schneider",
+      "email": "evan.schneider@example.org",
+      "department": "secops",
+      "status": "DEPARTED",
+      "departure_day": 70,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Team Lead"
+    },
+    {
+      "emp_id": "EMP-1006",
+      "name": "Finley Dubois",
+      "email": "finley.dubois@example.org",
+      "department": "search-ai",
+      "status": "TRANSFERRED",
+      "departure_day": null,
+      "transfer_day": 92,
+      "transferred_to_dept": "platform",
+      "role": "Team Lead"
+    },
+    {
+      "emp_id": "EMP-1007",
+      "name": "Glenn Al-Mansoor",
+      "email": "glenn.al-mansoor@example.org",
+      "department": "infra",
+      "status": "ACTIVE",
+      "departure_day": null,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Team Lead"
+    },
+    {
+      "emp_id": "EMP-1008",
+      "name": "Harper O'Connor",
+      "email": "harper.o'connor@example.org",
+      "department": "observability",
+      "status": "ACTIVE",
+      "departure_day": null,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Team Lead"
+    },
+    {
+      "emp_id": "EMP-1009",
+      "name": "Indie Lindqvist",
+      "email": "indie.lindqvist@example.org",
+      "department": "platform",
+      "status": "ACTIVE",
+      "departure_day": null,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Senior Software Engineer"
+    },
+    {
+      "emp_id": "EMP-1010",
+      "name": "Jordan Silva",
+      "email": "jordan.silva@example.org",
+      "department": "payments",
+      "status": "ACTIVE",
+      "departure_day": null,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Senior Software Engineer"
+    },
+    {
+      "emp_id": "EMP-1011",
+      "name": "Kai Morales",
+      "email": "kai.morales@example.org",
+      "department": "core-commerce",
+      "status": "ACTIVE",
+      "departure_day": null,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Senior Software Engineer"
+    },
+    {
+      "emp_id": "EMP-1012",
+      "name": "Logan Gomez",
+      "email": "logan.gomez@example.org",
+      "department": "data-eng",
+      "status": "ACTIVE",
+      "departure_day": null,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Senior Software Engineer"
+    },
+    {
+      "emp_id": "EMP-1013",
+      "name": "Morgan Kim",
+      "email": "morgan.kim@example.org",
+      "department": "secops",
+      "status": "ACTIVE",
+      "departure_day": null,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Senior Software Engineer"
+    },
+    {
+      "emp_id": "EMP-1014",
+      "name": "Nico Zhang",
+      "email": "nico.zhang@example.org",
+      "department": "search-ai",
+      "status": "TRANSFERRED",
+      "departure_day": null,
+      "transfer_day": 150,
+      "transferred_to_dept": "payments",
+      "role": "Senior Software Engineer"
+    },
+    {
+      "emp_id": "EMP-1015",
+      "name": "Oakley Ivanov",
+      "email": "oakley.ivanov@example.org",
+      "department": "infra",
+      "status": "TRANSFERRED",
+      "departure_day": null,
+      "transfer_day": 78,
+      "transferred_to_dept": "data-eng",
+      "role": "Senior Software Engineer"
+    },
+    {
+      "emp_id": "EMP-1016",
+      "name": "Parker Svensson",
+      "email": "parker.svensson@example.org",
+      "department": "observability",
+      "status": "ACTIVE",
+      "departure_day": null,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Senior Software Engineer"
+    },
+    {
+      "emp_id": "EMP-1017",
+      "name": "Quinn Moreau",
+      "email": "quinn.moreau@example.org",
+      "department": "platform",
+      "status": "TRANSFERRED",
+      "departure_day": null,
+      "transfer_day": 143,
+      "transferred_to_dept": "infra",
+      "role": "Senior Software Engineer"
+    },
+    {
+      "emp_id": "EMP-1018",
+      "name": "Riley Novak",
+      "email": "riley.novak@example.org",
+      "department": "payments",
+      "status": "ACTIVE",
+      "departure_day": null,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Senior Software Engineer"
+    },
+    {
+      "emp_id": "EMP-1019",
+      "name": "Sam Popov",
+      "email": "sam.popov@example.org",
+      "department": "core-commerce",
+      "status": "DEPARTED",
+      "departure_day": 38,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Senior Software Engineer"
+    },
+    {
+      "emp_id": "EMP-1020",
+      "name": "Taylor Rossi",
+      "email": "taylor.rossi@example.org",
+      "department": "data-eng",
+      "status": "ACTIVE",
+      "departure_day": null,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Senior Software Engineer"
+    },
+    {
+      "emp_id": "EMP-1021",
+      "name": "Val Schmidt",
+      "email": "val.schmidt@example.org",
+      "department": "secops",
+      "status": "DEPARTED",
+      "departure_day": 144,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Senior Software Engineer"
+    },
+    {
+      "emp_id": "EMP-1022",
+      "name": "Wren Tanaka",
+      "email": "wren.tanaka@example.org",
+      "department": "search-ai",
+      "status": "ACTIVE",
+      "departure_day": null,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Senior Software Engineer"
+    },
+    {
+      "emp_id": "EMP-1023",
+      "name": "Avery Watanabe",
+      "email": "avery.watanabe@example.org",
+      "department": "infra",
+      "status": "ACTIVE",
+      "departure_day": null,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Senior Software Engineer"
+    },
+    {
+      "emp_id": "EMP-1024",
+      "name": "Rowan Yilmaz",
+      "email": "rowan.yilmaz@example.org",
+      "department": "observability",
+      "status": "ACTIVE",
+      "departure_day": null,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Senior Software Engineer"
+    },
+    {
+      "emp_id": "EMP-1025",
+      "name": "Skyler Zimmermann",
+      "email": "skyler.zimmermann@example.org",
+      "department": "platform",
+      "status": "DEPARTED",
+      "departure_day": 143,
+      "transfer_day": null,
+      "transferred_to_dept": null,
+      "role": "Senior Software Engineer"
+    }
+  ]
+}

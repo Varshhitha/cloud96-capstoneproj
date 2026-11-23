@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-crawler
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-crawler
+    app.kubernetes.io/tier: TIER-2
+    app.kubernetes.io/team: search-ai
+  annotations:
+    owner.email: "nico.zhang@example.org"
+    repo.vcs.url: "git://github.com/org/svc-crawler.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-crawler
+  template:
+    metadata:
+      labels:
+        app: svc-crawler
+    spec:
+      containers:
+      - name: crawler
+        image: registry.internal.org/svc-crawler:v1.4.10
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-crawler"
+        - name: TEAM
+          value: "search-ai"

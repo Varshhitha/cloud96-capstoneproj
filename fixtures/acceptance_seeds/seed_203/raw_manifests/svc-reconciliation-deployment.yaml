@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-reconciliation
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-reconciliation
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: search-ai
+  annotations:
+    owner.email: "wren.tanaka@example.org"
+    repo.vcs.url: "git://github.com/org/svc-reconciliation.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-reconciliation
+  template:
+    metadata:
+      labels:
+        app: svc-reconciliation
+    spec:
+      containers:
+      - name: reconciliation
+        image: registry.internal.org/svc-reconciliation:v1.0.4
+        ports:
+        - containerPort: 3000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-reconciliation"
+        - name: TEAM
+          value: "search-ai"

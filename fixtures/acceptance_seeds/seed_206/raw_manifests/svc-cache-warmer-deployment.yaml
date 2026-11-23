@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-cache-warmer
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-cache-warmer
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: observability
+  annotations:
+    owner.email: "harper.o'connor@example.org"
+    repo.vcs.url: "git://github.com/org/svc-cache-warmer.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-cache-warmer
+  template:
+    metadata:
+      labels:
+        app: svc-cache-warmer
+    spec:
+      containers:
+      - name: cache-warmer
+        image: registry.internal.org/svc-cache-warmer:v1.0.13
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-cache-warmer"
+        - name: TEAM
+          value: "observability"

@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-sms-sender
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-sms-sender
+    app.kubernetes.io/tier: TIER-1
+    app.kubernetes.io/team: payments
+  annotations:
+    owner.email: "riley.novak@example.org"
+    repo.vcs.url: "git://github.com/org/svc-sms-sender.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-sms-sender
+  template:
+    metadata:
+      labels:
+        app: svc-sms-sender
+    spec:
+      containers:
+      - name: sms-sender
+        image: registry.internal.org/svc-sms-sender:v1.0.24
+        ports:
+        - containerPort: 3000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-sms-sender"
+        - name: TEAM
+          value: "payments"

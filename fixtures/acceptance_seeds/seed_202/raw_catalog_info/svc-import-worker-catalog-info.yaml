@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: svc-import-worker
+  description: Import Worker Service
+  annotations:
+    backstage.io/managed-by-location: url:git://github.com/org/svc-import-worker.git/blob/main/catalog-info.yaml
+spec:
+  type: service
+  lifecycle: deprecated
+  owner: platform
+  system: platform-domain

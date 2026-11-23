@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-analytics
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-analytics
+    app.kubernetes.io/tier: TIER-1
+    app.kubernetes.io/team: secops
+  annotations:
+    owner.email: "val.schmidt@example.org"
+    repo.vcs.url: "git://github.com/org/svc-analytics.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-analytics
+  template:
+    metadata:
+      labels:
+        app: svc-analytics
+    spec:
+      containers:
+      - name: analytics
+        image: registry.internal.org/svc-analytics:v1.2.19
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-analytics"
+        - name: TEAM
+          value: "secops"

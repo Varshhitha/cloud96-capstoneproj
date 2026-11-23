@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-cms
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-cms
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: payments
+  annotations:
+    owner.email: "blake.kovacs@example.org"
+    repo.vcs.url: "git://github.com/org/svc-cms.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-cms
+  template:
+    metadata:
+      labels:
+        app: svc-cms
+    spec:
+      containers:
+      - name: cms
+        image: registry.internal.org/svc-cms:v1.8.25
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-cms"
+        - name: TEAM
+          value: "payments"

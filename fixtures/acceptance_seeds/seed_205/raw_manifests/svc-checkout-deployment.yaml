@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-checkout
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-checkout
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: observability
+  annotations:
+    owner.email: "harper.o'connor@example.org"
+    repo.vcs.url: "git://github.com/org/svc-checkout.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-checkout
+  template:
+    metadata:
+      labels:
+        app: svc-checkout
+    spec:
+      containers:
+      - name: checkout
+        image: registry.internal.org/svc-checkout:v1.8.3
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-checkout"
+        - name: TEAM
+          value: "observability"

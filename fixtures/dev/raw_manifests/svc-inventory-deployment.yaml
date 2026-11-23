@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-inventory
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-inventory
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: data-eng
+  annotations:
+    owner.email: "logan.gomez@example.org"
+    repo.vcs.url: "git://github.com/org/svc-inventory.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-inventory
+  template:
+    metadata:
+      labels:
+        app: svc-inventory
+    spec:
+      containers:
+      - name: inventory
+        image: registry.internal.org/svc-inventory:v1.1.5
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-inventory"
+        - name: TEAM
+          value: "data-eng"

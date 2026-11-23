@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-order-router
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-order-router
+    app.kubernetes.io/tier: TIER-2
+    app.kubernetes.io/team: platform
+  annotations:
+    owner.email: "alex.vance@example.org"
+    repo.vcs.url: "git://github.com/org/svc-order-router.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-order-router
+  template:
+    metadata:
+      labels:
+        app: svc-order-router
+    spec:
+      containers:
+      - name: order-router
+        image: registry.internal.org/svc-order-router:v1.7.10
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-order-router"
+        - name: TEAM
+          value: "platform"

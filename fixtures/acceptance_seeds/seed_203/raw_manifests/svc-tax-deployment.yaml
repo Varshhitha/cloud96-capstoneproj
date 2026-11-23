@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-tax
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-tax
+    app.kubernetes.io/tier: TIER-2
+    app.kubernetes.io/team: platform
+  annotations:
+    owner.email: "indie.lindqvist@example.org"
+    repo.vcs.url: "git://github.com/org/svc-tax.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-tax
+  template:
+    metadata:
+      labels:
+        app: svc-tax
+    spec:
+      containers:
+      - name: tax
+        image: registry.internal.org/svc-tax:v1.5.17
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-tax"
+        - name: TEAM
+          value: "platform"

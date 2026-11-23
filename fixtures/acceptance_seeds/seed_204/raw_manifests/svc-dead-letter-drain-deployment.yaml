@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-dead-letter-drain
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-dead-letter-drain
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: data-eng
+  annotations:
+    owner.email: "dana.patel@example.org"
+    repo.vcs.url: "git://github.com/org/svc-dead-letter-drain.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-dead-letter-drain
+  template:
+    metadata:
+      labels:
+        app: svc-dead-letter-drain
+    spec:
+      containers:
+      - name: dead-letter-drain
+        image: registry.internal.org/svc-dead-letter-drain:v1.8.21
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-dead-letter-drain"
+        - name: TEAM
+          value: "data-eng"

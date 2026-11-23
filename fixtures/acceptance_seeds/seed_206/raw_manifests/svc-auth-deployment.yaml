@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-auth
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-auth
+    app.kubernetes.io/tier: TIER-2
+    app.kubernetes.io/team: search-ai
+  annotations:
+    owner.email: "nico.zhang@example.org"
+    repo.vcs.url: "git://github.com/org/svc-auth.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-auth
+  template:
+    metadata:
+      labels:
+        app: svc-auth
+    spec:
+      containers:
+      - name: auth
+        image: registry.internal.org/svc-auth:v1.4.16
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-auth"
+        - name: TEAM
+          value: "search-ai"

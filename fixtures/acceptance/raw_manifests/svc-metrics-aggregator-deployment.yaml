@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-metrics-aggregator
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-metrics-aggregator
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: search-ai
+  annotations:
+    owner.email: "nico.zhang@example.org"
+    repo.vcs.url: "git://github.com/org/svc-metrics-aggregator.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-metrics-aggregator
+  template:
+    metadata:
+      labels:
+        app: svc-metrics-aggregator
+    spec:
+      containers:
+      - name: metrics-aggregator
+        image: registry.internal.org/svc-metrics-aggregator:v1.8.23
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-metrics-aggregator"
+        - name: TEAM
+          value: "search-ai"

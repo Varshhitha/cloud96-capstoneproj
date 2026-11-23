@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: svc-subscription
+  description: Subscription Service
+  annotations:
+    backstage.io/managed-by-location: url:git://github.com/org/svc-subscription.git/blob/main/catalog-info.yaml
+spec:
+  type: service
+  lifecycle: deprecated
+  owner: search-ai
+  system: search-ai-domain

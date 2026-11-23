@@ -1,0 +1,73 @@
+{
+  "metric": "KPI-2 Catalogue Accuracy Over Time",
+  "primary_acceptance_seed": 999,
+  "dataset_role": "virgin_final_acceptance_evaluation",
+  "total_observations": 1560,
+  "kpi2_accuracy_percent": 86.47,
+  "o2_baseline_percent": 80.06,
+  "lift_percentage_points": 6.41,
+  "uncertainty_analysis": {
+    "methodology": "Cluster Bootstrap by Service (1,000 iterations over 60 service clusters) on Seed 999",
+    "cluster_bootstrap_ci_95_over_services": [
+      84.36,
+      88.4
+    ],
+    "development_seeds_spread (202-206)": {
+      "development_seeds_evaluated": [
+        202,
+        203,
+        204,
+        205,
+        206
+      ],
+      "num_dev_seeds": 5,
+      "per_seed_results": [
+        {
+          "seed": 202,
+          "role": "development_iteration_seed",
+          "o2_baseline_percent": 79.62,
+          "final_system_percent": 84.17,
+          "lift_percentage_points": 4.55
+        },
+        {
+          "seed": 203,
+          "role": "development_iteration_seed",
+          "o2_baseline_percent": 78.78,
+          "final_system_percent": 84.42,
+          "lift_percentage_points": 5.64
+        },
+        {
+          "seed": 204,
+          "role": "development_iteration_seed",
+          "o2_baseline_percent": 75.51,
+          "final_system_percent": 87.05,
+          "lift_percentage_points": 11.54
+        },
+        {
+          "seed": 205,
+          "role": "development_iteration_seed",
+          "o2_baseline_percent": 78.78,
+          "final_system_percent": 85.77,
+          "lift_percentage_points": 6.99
+        },
+        {
+          "seed": 206,
+          "role": "development_iteration_seed",
+          "o2_baseline_percent": 81.35,
+          "final_system_percent": 84.74,
+          "lift_percentage_points": 3.4
+        }
+      ],
+      "dev_seeds_o2_baseline_mean": 78.81,
+      "dev_seeds_final_system_mean": 85.23,
+      "dev_seeds_lift_mean_pp": 6.42,
+      "dev_seeds_lift_spread_pp": [
+        3.4,
+        11.54
+      ],
+      "is_robust_across_seeds": true
+    },
+    "robustness_statement": "The accuracy lift exceeds the >= +3.0 pp threshold on virgin final seed 999 (+6.41 pp) and across all 5 development iteration seeds (spread [+3.40 pp, +11.54 pp])."
+  },
+  "target_met": true
+}

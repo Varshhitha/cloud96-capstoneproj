@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-billing
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-billing
+    app.kubernetes.io/tier: TIER-1
+    app.kubernetes.io/team: platform
+  annotations:
+    owner.email: "indie.lindqvist@example.org"
+    repo.vcs.url: "git://github.com/org/svc-billing.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-billing
+  template:
+    metadata:
+      labels:
+        app: svc-billing
+    spec:
+      containers:
+      - name: billing
+        image: registry.internal.org/svc-billing:v1.2.24
+        ports:
+        - containerPort: 3000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-billing"
+        - name: TEAM
+          value: "platform"

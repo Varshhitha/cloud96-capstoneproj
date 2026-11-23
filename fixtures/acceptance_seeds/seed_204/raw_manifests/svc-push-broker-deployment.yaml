@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-push-broker
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-push-broker
+    app.kubernetes.io/tier: TIER-2
+    app.kubernetes.io/team: secops
+  annotations:
+    owner.email: "evan.schneider@example.org"
+    repo.vcs.url: "git://github.com/org/svc-push-broker.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-push-broker
+  template:
+    metadata:
+      labels:
+        app: svc-push-broker
+    spec:
+      containers:
+      - name: push-broker
+        image: registry.internal.org/svc-push-broker:v1.3.18
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-push-broker"
+        - name: TEAM
+          value: "secops"

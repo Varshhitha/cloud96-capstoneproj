@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-ticketing
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-ticketing
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: infra
+  annotations:
+    owner.email: "oakley.ivanov@example.org"
+    repo.vcs.url: "git://github.com/org/svc-ticketing.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-ticketing
+  template:
+    metadata:
+      labels:
+        app: svc-ticketing
+    spec:
+      containers:
+      - name: ticketing
+        image: registry.internal.org/svc-ticketing:v1.3.25
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-ticketing"
+        - name: TEAM
+          value: "infra"

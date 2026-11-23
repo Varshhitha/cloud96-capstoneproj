@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: svc-token-vault
+  description: Token Vault Service
+  annotations:
+    backstage.io/managed-by-location: url:git://github.com/org/svc-token-vault.git/blob/main/catalog-info.yaml
+spec:
+  type: service
+  lifecycle: production
+  owner: data-eng
+  system: data-eng-domain

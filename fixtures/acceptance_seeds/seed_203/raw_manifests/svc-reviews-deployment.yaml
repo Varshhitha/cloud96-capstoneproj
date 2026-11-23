@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-reviews
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-reviews
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: secops
+  annotations:
+    owner.email: "morgan.kim@example.org"
+    repo.vcs.url: "git://github.com/org/svc-reviews.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-reviews
+  template:
+    metadata:
+      labels:
+        app: svc-reviews
+    spec:
+      containers:
+      - name: reviews
+        image: registry.internal.org/svc-reviews:v1.5.19
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-reviews"
+        - name: TEAM
+          value: "secops"

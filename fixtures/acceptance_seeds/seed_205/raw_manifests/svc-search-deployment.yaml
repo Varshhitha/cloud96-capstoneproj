@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-search
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-search
+    app.kubernetes.io/tier: TIER-1
+    app.kubernetes.io/team: infra
+  annotations:
+    owner.email: "avery.watanabe@example.org"
+    repo.vcs.url: "git://github.com/org/svc-search.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-search
+  template:
+    metadata:
+      labels:
+        app: svc-search
+    spec:
+      containers:
+      - name: search
+        image: registry.internal.org/svc-search:v1.7.22
+        ports:
+        - containerPort: 9090
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-search"
+        - name: TEAM
+          value: "infra"

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 200" width="1000" height="200">
+  <rect width="1000" height="200" fill="#f8fafc" />
+  <rect x="30" y="30" width="940" height="80" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" />
+  <path d="M 50 70 L 65 40 L 80 70 Z" fill="#d97706" />
+  <text x="65" y="65" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">!</text>
+  <text x="95" y="60" fill="#92400e" font-family="system-ui, sans-serif" font-size="15" font-weight="bold">DEGRADED OPERATIONAL MODE: degraded-directory-down</text>
+  <text x="95" y="82" fill="#b45309" font-family="system-ui, sans-serif" font-size="12">Corporate directory unreachable (circuit breaker OPEN after 3 timeouts). Serving cached verification signals and safe UNKNOWN state.</text>
+</svg>

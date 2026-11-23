@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-ingestion
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-ingestion
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: secops
+  annotations:
+    owner.email: "evan.schneider@example.org"
+    repo.vcs.url: "git://github.com/org/svc-ingestion.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-ingestion
+  template:
+    metadata:
+      labels:
+        app: svc-ingestion
+    spec:
+      containers:
+      - name: ingestion
+        image: registry.internal.org/svc-ingestion:v1.5.17
+        ports:
+        - containerPort: 3000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-ingestion"
+        - name: TEAM
+          value: "secops"

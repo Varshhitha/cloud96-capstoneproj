@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-shipping
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-shipping
+    app.kubernetes.io/tier: TIER-2
+    app.kubernetes.io/team: payments
+  annotations:
+    owner.email: "blake.kovacs@example.org"
+    repo.vcs.url: "git://github.com/org/svc-shipping.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-shipping
+  template:
+    metadata:
+      labels:
+        app: svc-shipping
+    spec:
+      containers:
+      - name: shipping
+        image: registry.internal.org/svc-shipping:v1.9.25
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-shipping"
+        - name: TEAM
+          value: "payments"

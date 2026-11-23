@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-email-mailer
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-email-mailer
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: infra
+  annotations:
+    owner.email: "avery.watanabe@example.org"
+    repo.vcs.url: "git://github.com/org/svc-email-mailer.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-email-mailer
+  template:
+    metadata:
+      labels:
+        app: svc-email-mailer
+    spec:
+      containers:
+      - name: email-mailer
+        image: registry.internal.org/svc-email-mailer:v1.5.6
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-email-mailer"
+        - name: TEAM
+          value: "infra"

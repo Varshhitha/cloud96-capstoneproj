@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-discount
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-discount
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: payments
+  annotations:
+    owner.email: "jordan.silva@example.org"
+    repo.vcs.url: "git://github.com/org/svc-discount.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-discount
+  template:
+    metadata:
+      labels:
+        app: svc-discount
+    spec:
+      containers:
+      - name: discount
+        image: registry.internal.org/svc-discount:v1.0.1
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-discount"
+        - name: TEAM
+          value: "payments"

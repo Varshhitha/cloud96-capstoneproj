@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-sync-agent
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-sync-agent
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: search-ai
+  annotations:
+    owner.email: "nico.zhang@example.org"
+    repo.vcs.url: "git://github.com/org/svc-sync-agent.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-sync-agent
+  template:
+    metadata:
+      labels:
+        app: svc-sync-agent
+    spec:
+      containers:
+      - name: sync-agent
+        image: registry.internal.org/svc-sync-agent:v1.6.10
+        ports:
+        - containerPort: 3000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-sync-agent"
+        - name: TEAM
+          value: "search-ai"

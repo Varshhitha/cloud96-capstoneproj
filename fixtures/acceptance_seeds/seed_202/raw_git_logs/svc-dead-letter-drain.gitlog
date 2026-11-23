@@ -1,0 +1,47 @@
+commit 921a895225bb51168567cfff551052f4f8287320
+Author: parker.svensson@example.org
+Date:   2026-05-24T15:00:00+00:00
+
+    feat(dead-letter-drain): commit #7
+
+commit f5588168f2f58e5d8aaec0d796d9236170ec3df8
+Author: parker.svensson@example.org
+Date:   2026-05-07T21:00:00+00:00
+
+    feat(dead-letter-drain): commit #6
+
+commit c28c684f8240fdc5225bb470085f05b702946ccc
+Author: parker.svensson@example.org
+Date:   2026-04-20T22:00:00+00:00
+
+    feat(dead-letter-drain): commit #5
+
+commit b712585d7bc745f41ac368ca26b23651fd34209a
+Author: parker.svensson@example.org
+Date:   2026-04-03T07:00:00+00:00
+
+    feat(dead-letter-drain): commit #4
+
+commit a6354da375d134a8af4f15483216600412eb914b
+Author: harper.o'connor@example.org
+Date:   2026-03-17T10:00:00+00:00
+
+    feat(dead-letter-drain): commit #3
+
+commit a67cfe901f77225e8ee9d7bc786e172b063df0ff
+Author: rowan.yilmaz@example.org
+Date:   2026-02-28T06:00:00+00:00
+
+    feat(dead-letter-drain): commit #2
+
+commit 038e6faf99d22ee9226b1aac8ec6ef89a90c466b
+Author: harper.o'connor@example.org
+Date:   2026-02-11T03:00:00+00:00
+
+    feat(dead-letter-drain): commit #1
+
+commit 0a0a5046f1d5b8e7d460e47e82d001f29b5056aa
+Author: parker.svensson@example.org
+Date:   2026-01-25T00:00:00+00:00
+
+    initial repository setup for svc-dead-letter-drain

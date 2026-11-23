@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: svc-reviews
+  description: Reviews Service
+  annotations:
+    backstage.io/managed-by-location: url:git://github.com/org/svc-reviews.git/blob/main/catalog-info.yaml
+spec:
+  type: service
+  lifecycle: production
+  owner: observability
+  system: observability-domain

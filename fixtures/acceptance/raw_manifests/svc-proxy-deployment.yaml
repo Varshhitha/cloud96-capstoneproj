@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-proxy
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-proxy
+    app.kubernetes.io/tier: TIER-1
+    app.kubernetes.io/team: platform
+  annotations:
+    owner.email: "skyler.zimmermann@example.org"
+    repo.vcs.url: "git://github.com/org/svc-proxy.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-proxy
+  template:
+    metadata:
+      labels:
+        app: svc-proxy
+    spec:
+      containers:
+      - name: proxy
+        image: registry.internal.org/svc-proxy:v1.8.18
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-proxy"
+        - name: TEAM
+          value: "platform"

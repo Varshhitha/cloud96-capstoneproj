@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-notification
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-notification
+    app.kubernetes.io/tier: TIER-1
+    app.kubernetes.io/team: data-eng
+  annotations:
+    owner.email: "dana.patel@example.org"
+    repo.vcs.url: "git://github.com/org/svc-notification.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-notification
+  template:
+    metadata:
+      labels:
+        app: svc-notification
+    spec:
+      containers:
+      - name: notification
+        image: registry.internal.org/svc-notification:v1.3.7
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-notification"
+        - name: TEAM
+          value: "data-eng"

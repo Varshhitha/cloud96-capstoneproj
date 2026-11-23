@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-analytics
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-analytics
+    app.kubernetes.io/tier: TIER-2
+    app.kubernetes.io/team: search-ai
+  annotations:
+    owner.email: "finley.dubois@example.org"
+    repo.vcs.url: "git://github.com/org/svc-analytics.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-analytics
+  template:
+    metadata:
+      labels:
+        app: svc-analytics
+    spec:
+      containers:
+      - name: analytics
+        image: registry.internal.org/svc-analytics:v1.6.11
+        ports:
+        - containerPort: 9090
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-analytics"
+        - name: TEAM
+          value: "search-ai"

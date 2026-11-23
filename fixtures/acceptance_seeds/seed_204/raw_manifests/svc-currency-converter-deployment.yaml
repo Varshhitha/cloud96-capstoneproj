@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-currency-converter
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-currency-converter
+    app.kubernetes.io/tier: TIER-2
+    app.kubernetes.io/team: infra
+  annotations:
+    owner.email: "avery.watanabe@example.org"
+    repo.vcs.url: "git://github.com/org/svc-currency-converter.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-currency-converter
+  template:
+    metadata:
+      labels:
+        app: svc-currency-converter
+    spec:
+      containers:
+      - name: currency-converter
+        image: registry.internal.org/svc-currency-converter:v1.3.9
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-currency-converter"
+        - name: TEAM
+          value: "infra"

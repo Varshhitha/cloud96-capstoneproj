@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-geo-lookup
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-geo-lookup
+    app.kubernetes.io/tier: TIER-1
+    app.kubernetes.io/team: observability
+  annotations:
+    owner.email: "harper.o'connor@example.org"
+    repo.vcs.url: "git://github.com/org/svc-geo-lookup.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-geo-lookup
+  template:
+    metadata:
+      labels:
+        app: svc-geo-lookup
+    spec:
+      containers:
+      - name: geo-lookup
+        image: registry.internal.org/svc-geo-lookup:v1.0.0
+        ports:
+        - containerPort: 9090
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-geo-lookup"
+        - name: TEAM
+          value: "observability"

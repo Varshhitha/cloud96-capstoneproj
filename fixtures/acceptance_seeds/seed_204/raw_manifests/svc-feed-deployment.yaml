@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-feed
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-feed
+    app.kubernetes.io/tier: TIER-1
+    app.kubernetes.io/team: observability
+  annotations:
+    owner.email: "harper.o'connor@example.org"
+    repo.vcs.url: "git://github.com/org/svc-feed.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-feed
+  template:
+    metadata:
+      labels:
+        app: svc-feed
+    spec:
+      containers:
+      - name: feed
+        image: registry.internal.org/svc-feed:v1.0.25
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-feed"
+        - name: TEAM
+          value: "observability"

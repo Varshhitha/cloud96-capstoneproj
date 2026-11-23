@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-ingestion
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-ingestion
+    app.kubernetes.io/tier: TIER-2
+    app.kubernetes.io/team: payments
+  annotations:
+    owner.email: "riley.novak@example.org"
+    repo.vcs.url: "git://github.com/org/svc-ingestion.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-ingestion
+  template:
+    metadata:
+      labels:
+        app: svc-ingestion
+    spec:
+      containers:
+      - name: ingestion
+        image: registry.internal.org/svc-ingestion:v1.7.8
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-ingestion"
+        - name: TEAM
+          value: "payments"

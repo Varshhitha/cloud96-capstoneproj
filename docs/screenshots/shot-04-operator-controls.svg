@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300">
+  <rect width="1000" height="300" fill="#ffffff" stroke="#e2e8f0" rx="8" />
+  <text x="30" y="40" fill="#0f172a" font-family="system-ui, sans-serif" font-size="16" font-weight="bold">Operator Administrative Panel (Role: Operator)</text>
+  
+  <g transform="translate(30, 70)">
+    <rect x="0" y="0" width="280" height="180" rx="8" fill="#f8fafc" stroke="#e2e8f0" />
+    <text x="20" y="30" fill="#0f172a" font-family="system-ui, sans-serif" font-size="14" font-weight="bold">Manual Reconcile</text>
+    <text x="20" y="55" fill="#64748b" font-family="system-ui, sans-serif" font-size="11">Triggers full atomic derivation &amp; sync pass.</text>
+    <rect x="20" y="120" width="160" height="36" rx="6" fill="#0f172a" />
+    <text x="100" y="143" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Trigger Ingest</text>
+  </g>
+
+  <g transform="translate(340, 70)">
+    <rect x="0" y="0" width="280" height="180" rx="8" fill="#f8fafc" stroke="#e2e8f0" />
+    <text x="20" y="30" fill="#0f172a" font-family="system-ui, sans-serif" font-size="14" font-weight="bold">Fault Injection</text>
+    <text x="20" y="55" fill="#64748b" font-family="system-ui, sans-serif" font-size="11">Inject synthetic failures for resilience audit.</text>
+    <rect x="20" y="80" width="220" height="30" rx="4" fill="#fee2e2" stroke="#fca5a5" />
+    <text x="130" y="100" fill="#991b1b" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Inject Directory Outage</text>
+    <rect x="20" y="120" width="220" height="30" rx="4" fill="#fee2e2" stroke="#fca5a5" />
+    <text x="130" y="140" fill="#991b1b" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">Inject Telemetry Dropout</text>
+  </g>
+
+  <g transform="translate(650, 70)">
+    <rect x="0" y="0" width="280" height="180" rx="8" fill="#f8fafc" stroke="#e2e8f0" />
+    <text x="20" y="30" fill="#0f172a" font-family="system-ui, sans-serif" font-size="14" font-weight="bold">Fault Recovery</text>
+    <text x="20" y="55" fill="#64748b" font-family="system-ui, sans-serif" font-size="11">Restore standard operations and reset breakers.</text>
+    <rect x="20" y="120" width="180" height="36" rx="6" fill="#16a34a" />
+    <text x="110" y="143" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Recover All Systems</text>
+  </g>
+</svg>

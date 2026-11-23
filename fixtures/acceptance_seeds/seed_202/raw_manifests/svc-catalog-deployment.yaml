@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svc-catalog
+  namespace: default
+  labels:
+    app.kubernetes.io/name: svc-catalog
+    app.kubernetes.io/tier: TIER-3
+    app.kubernetes.io/team: secops
+  annotations:
+    owner.email: "evan.schneider@example.org"
+    repo.vcs.url: "git://github.com/org/svc-catalog.git"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: svc-catalog
+  template:
+    metadata:
+      labels:
+        app: svc-catalog
+    spec:
+      containers:
+      - name: catalog
+        image: registry.internal.org/svc-catalog:v1.3.3
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: SERVICE_ID
+          value: "svc-catalog"
+        - name: TEAM
+          value: "secops"

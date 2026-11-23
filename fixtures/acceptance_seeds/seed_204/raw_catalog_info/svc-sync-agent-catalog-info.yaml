@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: svc-sync-agent
+  description: Sync Agent Service
+  annotations:
+    backstage.io/managed-by-location: url:git://github.com/org/svc-sync-agent.git/blob/main/catalog-info.yaml
+spec:
+  type: service
+  lifecycle: production
+  owner: platform
+  system: platform-domain

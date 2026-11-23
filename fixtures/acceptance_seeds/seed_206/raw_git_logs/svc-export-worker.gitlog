@@ -1,0 +1,11 @@
+commit 2f5d00ab5ec2297697a0573d13f75beaa5f67894
+Author: evan.schneider@example.org
+Date:   2026-01-07T22:00:00+00:00
+
+    feat(export-worker): commit #1
+
+commit 8ff2a8e33f3fee47ee230289421f642e98029316
+Author: evan.schneider@example.org
+Date:   2026-01-01T00:00:00+00:00
+
+    initial repository setup for svc-export-worker
