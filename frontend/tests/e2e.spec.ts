@@ -4,7 +4,7 @@ test.describe('Operator Flow: Login -> Find Stale Service -> Fix Owner', () => {
   test('operator successfully identifies stale/orphaned service and triggers successor reassignment', async ({ page }) => {
     // 1. Operator Navigation & Login
     await page.goto('http://localhost:5173');
-    await expect(page.locator('h1')).toContainText('CLOUD-96: Self-Healing Developer Portal');
+    await expect(page.locator('h1')).toContainText('Continuum Developer Portal');
     
     // Screenshot 1: Main Catalogue View
     await page.screenshot({ path: '../docs/screenshots/shot-01-main-catalogue.png', fullPage: true });
