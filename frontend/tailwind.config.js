@@ -7,32 +7,45 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
-          950: '#082f49',
+        app: {
+          bg: '#FFFFFF',
+          subtle: '#F7F8FA',
+          border: '#E5E7EB',
+          'border-subtle': '#F2F4F7',
+          text: '#202938',
+          muted: '#667085',
+          light: '#98A2B3',
         },
-        slate: {
-          850: '#151f32',
-          950: '#090d16',
-        }
+        brand: {
+          DEFAULT: '#3569B8',
+          hover: '#2A5599',
+          active: '#1E4078',
+          light: '#EBF1FA',
+          subtle: '#F4F7FC',
+        },
+        success: {
+          DEFAULT: '#027A48',
+          light: '#ECFDF3',
+          border: '#A6F4C5',
+        },
+        warning: {
+          DEFAULT: '#B54708',
+          light: '#FFFAEB',
+          border: '#FEDF89',
+        },
+        danger: {
+          DEFAULT: '#B42318',
+          light: '#FEF3F2',
+          border: '#FECDCA',
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        mono: ['JetBrains Mono', 'Fira Code', 'Menlo', 'monospace'],
       },
       boxShadow: {
-        'card': '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05)',
-        'card-hover': '0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.06)',
-        'modal': '0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.2)',
+        'subtle': '0 1px 2px 0 rgba(16, 24, 40, 0.05)',
+        'modal': '0 8px 30px rgba(0, 0, 0, 0.12)',
       }
     },
   },

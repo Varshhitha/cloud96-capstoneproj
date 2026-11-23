@@ -1,5 +1,4 @@
 import React from 'react';
-import { Layers, CheckCircle2, AlertOctagon, UserX, ShieldCheck } from 'lucide-react';
 import { HealthStatus } from '../types/catalogue';
 
 interface Props {
@@ -14,78 +13,74 @@ export const MetricsBar: React.FC<Props> = ({ health }) => {
   const isHealthy = health?.status === 'healthy';
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-      {/* Total Entities Card */}
-      <div className="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 shadow-sm hover:border-slate-600 transition-all">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-400">TOTAL ENTITIES</span>
-          <div className="w-8 h-8 rounded-lg bg-brand-500/10 text-brand-400 flex items-center justify-center">
-            <Layers className="w-4 h-4" />
-          </div>
+    <div className="bg-white border border-[#E5E7EB] rounded-lg shadow-subtle mb-6 grid grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-[#E5E7EB]">
+      {/* Total Entities */}
+      <div className="p-4">
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#667085]">
+          TOTAL ENTITIES
         </div>
-        <div className="flex items-baseline gap-2">
-          <div className="text-3xl font-black text-white font-mono">{total}</div>
-          <span className="text-xs text-slate-400">catalogued</span>
+        <div className="mt-1 flex items-baseline gap-1.5">
+          <span className="text-2xl font-semibold text-[#202938] font-mono">{total}</span>
+          <span className="text-xs text-[#98A2B3]">services</span>
         </div>
-        <div className="mt-2 text-[11px] text-slate-400 flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-brand-400"></span>
-          <span>100% derived from Git & K8s</span>
-        </div>
+        <div className="mt-1 text-[11px] text-[#667085]">100% derived from infra</div>
       </div>
 
-      {/* Active Healthy Card */}
-      <div className="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 shadow-sm hover:border-emerald-500/40 transition-all">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">ACTIVE (HEALTHY)</span>
-          <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-            <CheckCircle2 className="w-4 h-4" />
-          </div>
+      {/* Active Healthy */}
+      <div className="p-4">
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#027A48]">
+          ACTIVE (HEALTHY)
         </div>
-        <div className="flex items-baseline gap-2">
-          <div className="text-3xl font-black text-emerald-400 font-mono">{active}</div>
-          <span className="text-xs text-emerald-400/80">
-            {total > 0 ? `${Math.round((active / total) * 100)}%` : '0%'}
+        <div className="mt-1 flex items-baseline gap-1.5">
+          <span className="text-2xl font-semibold text-[#027A48] font-mono">{active}</span>
+          <span className="text-xs text-[#027A48]/70">
+            {total > 0 ? `(${Math.round((active / total) * 100)}%)` : ''}
           </span>
         </div>
-        <div className="mt-2 text-[11px] text-slate-400 flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-          <span>Active pods & ingress traffic verified</span>
-        </div>
+        <div className="mt-1 text-[11px] text-[#667085]">Live heartbeat verified</div>
       </div>
 
-      {/* Stale / Ghosts Card */}
-      <div className="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 shadow-sm hover:border-rose-500/40 transition-all">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-rose-400">STALE / GHOSTS</span>
-          <div className="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center">
-            <AlertOctagon className="w-4 h-4" />
-          </div>
+      {/* Stale / Ghosts */}
+      <div className="p-4">
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#B42318]">
+          STALE / GHOSTS
         </div>
-        <div className="flex items-baseline gap-2">
-          <div className="text-3xl font-black text-rose-400 font-mono">{stale}</div>
-          <span className="text-xs text-rose-400/80">decommissioned</span>
+        <div className="mt-1 flex items-baseline gap-1.5">
+          <span className="text-2xl font-semibold text-[#B42318] font-mono">{stale}</span>
+          <span className="text-xs text-[#B42318]/70">decommissioned</span>
         </div>
-        <div className="mt-2 text-[11px] text-slate-400 flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
-          <span>Triangulated: pods=0 & QPS=0</span>
-        </div>
+        <div className="mt-1 text-[11px] text-[#667085]">Triangulated: pods=0, qps=0</div>
       </div>
 
-      {/* Orphaned Owners Card */}
-      <div className="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 shadow-sm hover:border-amber-500/40 transition-all">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-amber-400">ORPHANED (DEPARTED)</span>
-          <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center">
-            <UserX className="w-4 h-4" />
-          </div>
+      {/* Orphaned Owners */}
+      <div className="p-4">
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#B54708]">
+          ORPHANED (DEPARTED)
         </div>
-        <div className="flex items-baseline gap-2">
-          <div className="text-3xl font-black text-amber-400 font-mono">{orphaned}</div>
-          <span className="text-xs text-amber-400/80">need reassignment</span>
+        <div className="mt-1 flex items-baseline gap-1.5">
+          <span className="text-2xl font-semibold text-[#B54708] font-mono">{orphaned}</span>
+          <span className="text-xs text-[#B54708]/70">need successor</span>
         </div>
-        <div className="mt-2 text-[11px] text-slate-400 flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-          <span>Successors automatically ranked</span>
+        <div className="mt-1 text-[11px] text-[#667085]">Departed HR directory owners</div>
+      </div>
+
+      {/* Resilience / Circuit Breaker State */}
+      <div className="p-4 col-span-2 lg:col-span-1">
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#3569B8]">
+          CIRCUIT BREAKER
+        </div>
+        <div className="mt-1 flex items-baseline gap-1.5">
+          <span className="text-xl font-semibold text-[#202938]">
+            {isHealthy ? 'Normal' : 'Tripped'}
+          </span>
+          <span
+            className={`w-2 h-2 rounded-full ${
+              isHealthy ? 'bg-[#12B76A]' : 'bg-[#F79009]'
+            }`}
+          />
+        </div>
+        <div className="mt-1 text-[11px] text-[#667085]">
+          {isHealthy ? 'Gateway connected' : 'Degraded mode fallback'}
         </div>
       </div>
     </div>

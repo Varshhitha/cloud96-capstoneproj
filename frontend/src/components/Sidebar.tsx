@@ -1,5 +1,15 @@
 import React from 'react';
-import { Layers, Activity, UserX, ShieldCheck, Database, FileCode, ExternalLink } from 'lucide-react';
+import {
+  LayoutDashboard,
+  Server,
+  Users,
+  Activity,
+  RefreshCw,
+  ShieldCheck,
+  HeartPulse,
+  FileCode,
+  ExternalLink,
+} from 'lucide-react';
 import { HealthStatus } from '../types/catalogue';
 
 interface Props {
@@ -13,161 +23,103 @@ export const Sidebar: React.FC<Props> = ({ activeTab, setActiveTab, health, role
   const staleCount = health?.staleness_breakdown?.STALE || 0;
   const orphanCount = health?.staleness_breakdown?.ORPHANED || 0;
 
+  const navItems = [
+    { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+    { id: 'catalogue', label: 'Service Catalogue', icon: Server, count: health?.entities_count || 60 },
+    { id: 'ownership', label: 'Ownership', icon: Users, badge: orphanCount, badgeColor: 'warning' },
+    { id: 'runtime', label: 'Runtime Monitoring', icon: Activity, badge: staleCount, badgeColor: 'danger' },
+    { id: 'reconciliation', label: 'Reconciliation', icon: RefreshCw },
+    { id: 'administration', label: 'Administration', icon: ShieldCheck },
+    { id: 'health', label: 'System Health', icon: HeartPulse },
+  ];
+
   return (
-    <aside className="w-64 bg-slate-950 border-r border-slate-800 flex flex-col shrink-0 min-h-screen text-slate-300 select-none">
+    <aside className="w-60 bg-white border-r border-[#E5E7EB] flex flex-col shrink-0 min-h-screen text-[#202938] select-none">
       {/* Brand Header */}
-      <div className="p-5 border-b border-slate-800/80 flex items-center justify-between">
-        <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 via-brand-500 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/20 ring-1 ring-white/20">
-            <Layers className="w-5 h-5" />
+      <div className="h-16 px-5 border-b border-[#E5E7EB] flex items-center gap-3">
+        <div className="w-8 h-8 rounded-lg bg-[#3569B8] flex items-center justify-center text-white shrink-0 shadow-sm">
+          <Server className="w-4 h-4" />
+        </div>
+        <div className="min-w-0">
+          <div className="font-semibold text-sm text-[#202938] tracking-tight truncate flex items-center gap-1.5">
+            Continuum
+            <span className="text-[10px] font-medium bg-[#F2F4F7] text-[#475467] border border-[#EAECF0] px-1.5 py-0.2 rounded">
+              v2.0
+            </span>
           </div>
-          <div>
-            <div className="font-bold text-white text-base tracking-tight flex items-center gap-1.5">
-              Continuum
-              <span className="text-[10px] font-semibold bg-brand-500/10 text-brand-400 border border-brand-500/20 px-1.5 py-0.5 rounded">v2.0</span>
-            </div>
-            <div className="text-xs text-slate-400 font-medium">Developer Portal</div>
-          </div>
+          <div className="text-[11px] text-[#667085] truncate">Developer Portal</div>
         </div>
       </div>
 
-      {/* Navigation Sections */}
-      <div className="flex-1 py-4 px-3 space-y-6 overflow-y-auto">
-        <div>
-          <div className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            Catalogue & Services
-          </div>
-          <nav className="space-y-1">
-            <button
-              onClick={() => setActiveTab('catalogue')}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-all ${
-                activeTab === 'catalogue'
-                  ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/30 font-semibold'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-900/80'
-              }`}
-            >
-              <div className="flex items-center gap-2.5">
-                <Layers className="w-4 h-4" />
-                <span>Service Catalogue</span>
-              </div>
-              <span className={`text-xs px-2 py-0.5 rounded-full font-mono ${
-                activeTab === 'catalogue' ? 'bg-brand-700 text-brand-100' : 'bg-slate-800 text-slate-400'
-              }`}>
-                {health?.entities_count || 60}
-              </span>
-            </button>
+      {/* Navigation Menu */}
+      <div className="flex-1 py-4 px-2.5 space-y-1 overflow-y-auto">
+        <div className="px-2.5 pb-2 text-[10px] font-semibold uppercase tracking-wider text-[#98A2B3]">
+          Platform Navigation
+        </div>
 
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = activeTab === item.id;
+
+          return (
             <button
-              onClick={() => setActiveTab('ghosts')}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-all ${
-                activeTab === 'ghosts'
-                  ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/30 font-semibold'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-900/80'
+              key={item.id}
+              onClick={() => setActiveTab(item.id)}
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-xs font-medium transition-colors ${
+                isActive
+                  ? 'bg-[#EBF1FA] text-[#3569B8] font-semibold border-l-2 border-[#3569B8]'
+                  : 'text-[#475467] hover:bg-[#F7F8FA] hover:text-[#202938]'
               }`}
             >
               <div className="flex items-center gap-2.5">
-                <Activity className="w-4 h-4 text-rose-400" />
-                <span>Ghost Detector</span>
+                <Icon className={`w-4 h-4 ${isActive ? 'text-[#3569B8]' : 'text-[#667085]'}`} />
+                <span>{item.label}</span>
               </div>
-              {staleCount > 0 && (
-                <span className="text-xs px-1.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-mono font-semibold border border-rose-500/30">
-                  {staleCount}
+
+              {item.count !== undefined && (
+                <span className="text-[11px] font-mono px-1.5 py-0.2 rounded bg-[#F2F4F7] text-[#475467]">
+                  {item.count}
+                </span>
+              )}
+
+              {item.badge !== undefined && item.badge > 0 && (
+                <span
+                  className={`text-[10px] font-mono font-semibold px-1.5 py-0.2 rounded border ${
+                    item.badgeColor === 'danger'
+                      ? 'bg-[#FEF3F2] text-[#B42318] border-[#FECDCA]'
+                      : 'bg-[#FFFAEB] text-[#B54708] border-[#FEDF89]'
+                  }`}
+                >
+                  {item.badge}
                 </span>
               )}
             </button>
+          );
+        })}
 
-            <button
-              onClick={() => setActiveTab('ownership')}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-all ${
-                activeTab === 'ownership'
-                  ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/30 font-semibold'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-900/80'
-              }`}
-            >
-              <div className="flex items-center gap-2.5">
-                <UserX className="w-4 h-4 text-amber-400" />
-                <span>Orphaned Owners</span>
-              </div>
-              {orphanCount > 0 && (
-                <span className="text-xs px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono font-semibold border border-amber-500/30">
-                  {orphanCount}
-                </span>
-              )}
-            </button>
-          </nav>
+        <div className="pt-4 px-2.5 pb-2 text-[10px] font-semibold uppercase tracking-wider text-[#98A2B3]">
+          Documentation
         </div>
-
-        <div>
-          <div className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            Resilience & Operations
+        <a
+          href="http://localhost:8000/docs"
+          target="_blank"
+          rel="noreferrer"
+          className="w-full flex items-center justify-between px-3 py-2 rounded-md text-xs font-medium text-[#475467] hover:bg-[#F7F8FA] hover:text-[#202938] transition-colors"
+        >
+          <div className="flex items-center gap-2.5">
+            <FileCode className="w-4 h-4 text-[#667085]" />
+            <span>OpenAPI Specification</span>
           </div>
-          <nav className="space-y-1">
-            <button
-              onClick={() => setActiveTab('resilience')}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-all ${
-                activeTab === 'resilience'
-                  ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/30 font-semibold'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-900/80'
-              }`}
-            >
-              <div className="flex items-center gap-2.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>Circuit Breaker</span>
-              </div>
-              <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded uppercase ${
-                health?.status === 'healthy' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-amber-500/10 text-amber-400'
-              }`}>
-                {health?.status === 'healthy' ? 'Normal' : 'Tripped'}
-              </span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('telemetry')}
-              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
-                activeTab === 'telemetry'
-                  ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/30 font-semibold'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-900/80'
-              }`}
-            >
-              <Database className="w-4 h-4 text-indigo-400" />
-              <span>Multi-Signal Telemetry</span>
-            </button>
-          </nav>
-        </div>
-
-        <div>
-          <div className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            Documentation & Spec
-          </div>
-          <div className="space-y-1">
-            <a
-              href="http://localhost:8000/docs"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center justify-between px-3 py-2 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-slate-900/80 transition-colors"
-            >
-              <div className="flex items-center gap-2.5">
-                <FileCode className="w-4 h-4 text-sky-400" />
-                <span>OpenAPI / Swagger</span>
-              </div>
-              <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
-            </a>
-          </div>
-        </div>
+          <ExternalLink className="w-3 h-3 text-[#98A2B3]" />
+        </a>
       </div>
 
-      {/* User Session & Role Card */}
-      <div className="p-4 border-t border-slate-800/80 bg-slate-950/60">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center font-bold text-xs text-brand-400">
-            {role[0].toUpperCase()}
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="text-xs font-semibold text-white capitalize truncate">{role} Session</div>
-            <div className="text-[11px] text-slate-400 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
-              <span>Cluster: Production</span>
-            </div>
+      {/* Cluster & Session Info Footer */}
+      <div className="p-3 border-t border-[#E5E7EB] bg-[#F7F8FA]">
+        <div className="flex items-center gap-2.5 px-1 py-0.5">
+          <div className="w-2 h-2 rounded-full bg-[#107569]"></div>
+          <div className="text-[11px] text-[#475467]">
+            <span className="font-medium text-[#202938] capitalize">{role} Mode</span> · Cluster: prod-us-east
           </div>
         </div>
       </div>

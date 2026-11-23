@@ -4,22 +4,22 @@
 
 @layer base {
   body {
-    @apply bg-slate-900 text-slate-100 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white;
+    @apply bg-[#F7F8FA] text-[#202938] font-sans antialiased min-h-screen selection:bg-brand-light selection:text-brand-active;
   }
 }
 
-/* Custom crisp scrollbar */
+/* Crisp professional enterprise scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 4px;
+  background: #D0D5DD;
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #98A2B3;
 }
