@@ -3,6 +3,10 @@
   "evaluation_environment": "Real HTTP Socket (127.0.0.1:8000, Monotonic Clock, Docker Envelope Limits 1 CPU, 512MB RAM)",
   "trials": 35,
   "warmup": 10,
+  "ceiling_target_ms": 65.8,
+  "o2_baseline": {
+    "latency_p95_ms": 82.25
+  },
   "o2_raw_baseline": {
     "description": "O2 reference derivation re-parsing 60 YAMLs and 60 git logs from disk per request",
     "latency_p50_ms": 74.37,

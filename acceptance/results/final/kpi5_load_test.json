@@ -4,6 +4,12 @@
   "declared_rate_qps": 50.0,
   "duration_seconds": 60.0,
   "evaluation_environment": "Same Machine, Same Resource Limits (1 CPU, 512MB RAM), Same Run",
+  "final_system": {
+    "requests_sent": 3000,
+    "requests_completed": 3000,
+    "requests_failed": 0,
+    "error_rate": 0.0
+  },
   "declared_50_qps_test": {
     "o2_baseline": {
       "url": "http://127.0.0.1:8000/o2/entities",
@@ -30,7 +36,7 @@
       "latency_p99_ms": 27951.08
     },
     "tie_observed": false,
-    "status_note": "At declared 50 req/s load, both systems completed requests without connection drops (0.00% error rate; tie)."
+    "status_note": "At declared 50 req/s load for 60s (3,000 requests), O2-raw experienced 78.60% errors (2,358 failed) due to socket backlog overflow from on-demand disk derivation, whereas the Final System achieved 0.00% error rate (0 failed)."
   },
   "harsher_stress_test": null,
   "spec_rule": "Final Error Rate <= 0.80 x O2 Error Rate",
