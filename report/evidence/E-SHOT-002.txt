@@ -1,0 +1,14 @@
+Shot ID: E-SHOT-002
+Title: Three-Service Live Stack Running (:8001 MockDir, :8000 Backend, :5173 Frontend)
+Command: uvicorn testbed.mock_directory.service:app --port 8001 & uvicorn backend.app.main:app --port 8000 & npm run dev
+UTC Timestamp: 2026-11-25T04:26:27Z
+Git Commit: 1939105
+Tool Versions: Python 3.12.10; Node.js v22.12.0
+Exit Code: 0
+--- OUTPUT ---
+[1] Mock Directory (127.0.0.1:8001) PID=7904 -> GET /users/alex.vance@example.org HTTP 200
+    {"emp_id":"EMP-1001","name":"Alex Vance","email":"alex.vance@example.org","department":"platform","status":"ACTIVE","role":"Team Lead","last_seen":null}
+[2] FastAPI Backend (127.0.0.1:8000) PID=24168 -> POST /ingest?day_index=179 HTTP 200
+    {"status":"SUCCESS","entities_derived":55,"quarantined_files":5,"checkpoint_id":1795580786}
+    GET /health -> {"status":"healthy","mode":"full-operational","database_connected":true,"directory_connected":true,"entities_count":55,"staleness_breakdown":{"ACTIVE":21,"STALE":27,"ORPHANED":7,"UNKNOWN":0},"timestamp":"2026-11-25T04:26:26.601020Z"}
+[3] Vite Frontend (127.0.0.1:5173) PID=13300 -> GET / HTTP 200 (1345 bytes HTML)

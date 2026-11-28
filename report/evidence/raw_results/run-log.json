@@ -1,0 +1,28 @@
+{
+  "run_id": "RUN-1795371993",
+  "timestamp": "2026-11-22T18:26:33.508638+00:00",
+  "git_commit": "uncommitted-working-copy",
+  "config_hash": "66e072e569b82e8087584649175358569cb4b7df4be3f2c8ca960bfd9f3a0772",
+  "seeds": {
+    "dev_seed": 101,
+    "frozen_acceptance_seed": 202,
+    "multi_seed_spread": [
+      202,
+      203,
+      204,
+      205,
+      206
+    ],
+    "fault_campaign_seed": 505
+  },
+  "resource_envelope": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.14.7",
+    "cpu_limit": "1 pinned logical core",
+    "memory_budget_mb": 512,
+    "timing_mechanism": "time.monotonic() over real TCP loopback socket"
+  },
+  "execution_status": "COMPLETED_VERIFIED",
+  "acceptance_oracle_sha256": "93AB17538AF18BF75FF00B0965261F17F67B5E2C3B0DAF30CB72C746EC2C49E0",
+  "acceptance_weekly_sha256": "E6EAC9BC5BD7669B80DCFD8FB0A187BE0A083DD606D84C5E43A7D7F7736242CB"
+}

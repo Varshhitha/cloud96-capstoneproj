@@ -1,0 +1,14 @@
+Shot ID: E-SHOT-014
+Title: Frozen Acceptance Partition SHA-256 Verification & Fixture Audit
+Command: python scripts/verify_partitions.py
+UTC Timestamp: 2026-11-25T04:20:32Z
+Git Commit: 1939105
+Tool Versions: Python 3.12.10; Node.js v22.12.0
+Exit Code: 0
+--- OUTPUT ---
+dev: svcs=60, ghosts=11, malformed=5, trunc_git=6, flapping=6, emps=25, snaps=26
+  oracle_sha256=A266175D0269F5AA8A2E9849E9C13F25B384FDDB07621FF348D3DA0F17023F45
+  weekly_sha256=73AEFCAD1C61B0D621096D3FB14DD879541110A2E9EF531CBB067A7C74C40895
+acceptance: svcs=60, ghosts=18, malformed=5, trunc_git=8, flapping=11, emps=25, snaps=26
+  oracle_sha256=721A9C00E47B9860B9E277F55CF6A10434E94606688A9C6922F6D74DADFDDBBA
+  weekly_sha256=06BF92FD8F369DC6A285C245AADD4CA5BB8D0D86ADFB96D543ED0FF14D3DAD1E

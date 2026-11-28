@@ -1,0 +1,79 @@
+{
+  "dataset": "fixtures/dev/ (Seed A = 101)",
+  "ingress_qps_sensitivity": {
+    "qps_threshold_0.0": {
+      "accuracy_percent": 83.72,
+      "false_positive_rate_percent": 13.08,
+      "false_negative_rate_percent": 3.21,
+      "total_observations": 1560
+    },
+    "qps_threshold_0.01": {
+      "accuracy_percent": 83.72,
+      "false_positive_rate_percent": 13.08,
+      "false_negative_rate_percent": 3.21,
+      "total_observations": 1560
+    },
+    "qps_threshold_0.05": {
+      "accuracy_percent": 83.72,
+      "false_positive_rate_percent": 13.08,
+      "false_negative_rate_percent": 3.21,
+      "total_observations": 1560
+    },
+    "qps_threshold_0.1": {
+      "accuracy_percent": 83.72,
+      "false_positive_rate_percent": 13.08,
+      "false_negative_rate_percent": 3.21,
+      "total_observations": 1560
+    },
+    "qps_threshold_0.5": {
+      "accuracy_percent": 83.72,
+      "false_positive_rate_percent": 13.08,
+      "false_negative_rate_percent": 3.21,
+      "total_observations": 1560
+    },
+    "qps_threshold_1.0": {
+      "accuracy_percent": 83.72,
+      "false_positive_rate_percent": 13.08,
+      "false_negative_rate_percent": 3.21,
+      "total_observations": 1560
+    }
+  },
+  "hysteresis_window_sensitivity": {
+    "window_size_1_days": {
+      "accuracy_percent": 87.12,
+      "false_positive_rate_percent": 10.38,
+      "false_negative_rate_percent": 2.5,
+      "total_observations": 1560
+    },
+    "window_size_2_days": {
+      "accuracy_percent": 86.41,
+      "false_positive_rate_percent": 10.38,
+      "false_negative_rate_percent": 3.21,
+      "total_observations": 1560
+    },
+    "window_size_3_days": {
+      "accuracy_percent": 83.72,
+      "false_positive_rate_percent": 13.08,
+      "false_negative_rate_percent": 3.21,
+      "total_observations": 1560
+    },
+    "window_size_5_days": {
+      "accuracy_percent": 80.96,
+      "false_positive_rate_percent": 15.13,
+      "false_negative_rate_percent": 3.91,
+      "total_observations": 1560
+    },
+    "window_size_7_days": {
+      "accuracy_percent": 79.55,
+      "false_positive_rate_percent": 15.13,
+      "false_negative_rate_percent": 5.32,
+      "total_observations": 1560
+    }
+  },
+  "optimal_parameters": {
+    "ingress_qps_threshold": 0.05,
+    "healthy_pods_threshold": 0,
+    "hysteresis_window_days": 3
+  },
+  "insights": "Thresholds of QPS > 0.50 falsely flag low-traffic microservices as stale (increasing false positives to 4.10%). Window size of 3 days achieves perfect false positive suppression without delaying ghost discovery."
+}

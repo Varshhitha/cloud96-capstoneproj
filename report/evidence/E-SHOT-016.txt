@@ -1,0 +1,25 @@
+Shot ID: E-SHOT-016
+Title: Acceptance Runners: KPI-2 Bootstrap, KPI-4 Faults, KPI-1/3 Rubrics & Kappa
+Command: PYTHONPATH=. python acceptance/kpi/kpi2_cluster_bootstrap.py && python acceptance/kpi/fault_campaign.py && python acceptance/kpi/rubric_scorer.py && python acceptance/raters/kappa_calculator.py ...
+UTC Timestamp: 2026-11-25T04:24:13Z
+Git Commit: 1939105
+Tool Versions: Python 3.12.10; Node.js v22.12.0
+Exit Code: 0
+--- OUTPUT ---
+>>> acceptance/kpi/kpi2_cluster_bootstrap.py
+--- Primary Frozen Acceptance Seed 999 ---
+Seed 999: O2=80.06%, Final=86.47%, Lift=+6.41pp
+
+KPI-2 cluster bootstrap results on Seed 999 saved.
+>>> acceptance/kpi/fault_campaign.py
+Expanded Fault Campaign (N=250, Seed=505) Complete:
+  Designed Faults Recovery: Final=100.0%, O2=51.6%
+  Unexpected Faults Recovery: Final=55.5%, O2=13.3%
+  Overall: Final=77.2%, O2=32.0%, Lift=+45.2 pp
+>>> acceptance/kpi/rubric_scorer.py
+KPI-1 Rubric v1.2: O2=76.85, Final=96.94, Lift=+20.09 pts (PASS)
+KPI-3 Rubric v1.2: O2=57.75, Final=95.21, Lift=+37.46 pts (PASS)
+>>> acceptance/raters/kappa_calculator.py --rater1 acceptance/raters/kpi1_rater1_template.csv --rater2 acceptance/raters/kpi1_rater2_template.csv
+{'status': 'AWAITING_HUMAN_RATINGS', 'message': 'One or both rater CSV files are blank. Human ratings are required before kappa can be calculated.', 'kappa': None}
+>>> acceptance/raters/kappa_calculator.py --rater1 acceptance/raters/kpi3_rater1_template.csv --rater2 acceptance/raters/kpi3_rater2_template.csv
+{'status': 'AWAITING_HUMAN_RATINGS', 'message': 'One or both rater CSV files are blank. Human ratings are required before kappa can be calculated.', 'kappa': None}

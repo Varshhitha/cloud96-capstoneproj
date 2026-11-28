@@ -1,0 +1,40 @@
+Shot ID: E-SHOT-013
+Title: Playwright E2E Runner Status Check
+Command: python acceptance/kpi/run_e2e_screenshots.py
+UTC Timestamp: 2026-11-25T04:19:02Z
+Git Commit: 1939105
+Tool Versions: Python 3.12.10; Node.js v22.12.0
+Exit Code: 0
+--- OUTPUT ---
+Starting backend server on port 8000...
+Running Playwright test in frontend/ to capture real screenshots...
+Playwright Exit Code: 1
+STDOUT:
+ 
+Running 1 test using 1 worker
+
+  x  1 [chromium] › tests\e2e.spec.ts:4:3 › Operator Flow: Login -> Find Stale Service -> Fix Owner › operator successfully identifies stale/orphaned service and triggers successor reassignment (4ms)
+
+
+  1) [chromium] › tests\e2e.spec.ts:4:3 › Operator Flow: Login -> Find Stale Service -> Fix Owner › operator successfully identifies stale/orphaned service and triggers successor reassignment 
+
+    Error: browserType.launch: Executable doesn't exist at $HOME\AppData\Local\ms-playwright\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\e2e-Operator-Flow-Login----2eb46-gers-successor-reassignment-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e.spec.ts:4:3 › Operator Flow: Login -> Find Stale Service -> Fix Owner › operator successfully identifies stale/orphaned service and triggers successor reassignment 
+
+Captured 4 PNG screenshots:
+  - shot-01-main-catalogue.png (756701 bytes)
+  - shot-02-entity-modal.png (131045 bytes)
+  - shot-03-degraded-banner.png (148230 bytes)
+  - shot-04-operator-controls.png (756716 bytes)

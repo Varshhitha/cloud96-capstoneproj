@@ -1,0 +1,51 @@
+Shot ID: E-SHOT-009
+Title: Primary CLOUD-96 Pytest Suite (Leakage, Unit, Acceptance, Negative)
+Command: python -m pytest tests/test_leakage_guard.py backend/tests/unit/test_backend_core.py acceptance/runners/test_acceptance_suite.py acceptance/negative_tests/test_negative_suite.py -v
+UTC Timestamp: 2026-11-25T04:17:06Z
+Git Commit: 1939105
+Tool Versions: Python 3.12.10; Node.js v22.12.0
+Exit Code: 0
+--- OUTPUT ---
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- python
+cachedir: .pytest_cache
+metadata: {'Python': '3.12.10', 'Platform': 'Windows-11-10.0.26200-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'asyncio': '1.5.0', 'json-report': '1.5.0', 'metadata': '3.1.1'}, 'JAVA_HOME': 'C:\\Program Files\\Java\\jdk-21'}
+rootdir: /workspace/cloud96
+configfile: pytest.ini
+plugins: anyio-4.16.0, asyncio-1.5.0, json-report-1.5.0, metadata-3.1.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 20 items
+
+tests/test_leakage_guard.py::test_no_acceptance_partition_leakage_in_backend_or_src PASSED [  5%]
+tests/test_leakage_guard.py::test_acceptance_oracle_hash_integrity PASSED [ 10%]
+tests/test_leakage_guard.py::test_determinism_same_seed_same_hash PASSED [ 15%]
+backend/tests/unit/test_backend_core.py::test_deriver_quarantines_malformed_yaml PASSED [ 20%]
+backend/tests/unit/test_backend_core.py::test_staleness_detector_triangulates_ghost_services PASSED [ 25%]
+backend/tests/unit/test_backend_core.py::test_ownership_checker_identifies_departed_and_suggests_successor PASSED [ 30%]
+backend/tests/unit/test_backend_core.py::test_backend_api_health_and_entities_flow PASSED [ 35%]
+acceptance/runners/test_acceptance_suite.py::test_kpi1_stale_entries_detected_rubric PASSED [ 40%]
+acceptance/runners/test_acceptance_suite.py::test_kpi2_catalogue_accuracy_over_time PASSED [ 45%]
+acceptance/runners/test_acceptance_suite.py::test_kpi3_manual_upkeep_required_rubric PASSED [ 50%]
+acceptance/runners/test_acceptance_suite.py::test_kpi4_recovery_rate_spec_target PASSED [ 55%]
+acceptance/runners/test_acceptance_suite.py::test_kpi5_declared_load_error_rate PASSED [ 60%]
+acceptance/runners/test_acceptance_suite.py::test_kpi6_request_latency_p95_over_envelope PASSED [ 65%]
+acceptance/negative_tests/test_negative_suite.py::test_nt1_departed_owners_listed_and_orphaned PASSED [ 70%]
+acceptance/negative_tests/test_negative_suite.py::test_nt2_retired_services_never_deregistered PASSED [ 75%]
+acceptance/negative_tests/test_negative_suite.py::test_nt3_stale_answer_served_with_confidence_and_warning PASSED [ 80%]
+acceptance/negative_tests/test_negative_suite.py::test_nt4_partial_failure_reconciliation_consistency PASSED [ 85%]
+acceptance/negative_tests/test_negative_suite.py::test_nt5_retry_and_concurrency_idempotent_replay PASSED [ 90%]
+acceptance/negative_tests/test_negative_suite.py::test_nt_x1_malformed_yaml_quarantined PASSED [ 95%]
+acceptance/negative_tests/test_negative_suite.py::test_nt_x2_directory_outage_circuit_breaker PASSED [100%]
+
+============================== warnings summary ===============================
+$VENV\Lib\site-packages\fastapi\testclient.py:1
+  $VENV\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 20 passed, 1 warning in 33.42s ========================
+
+$VENV\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))

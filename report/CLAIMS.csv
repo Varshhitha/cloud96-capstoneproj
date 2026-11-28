@@ -1,0 +1,19 @@
+claim_id,section,claim_statement,measured_value,evidence_source,verification_status
+CLM-01,Ch 1.2,"Static catalogue decay reaches 28.3% by Day 180 in simulated estate","28.3%","docs/problem-validation.md",DOCUMENTED_REPO
+CLM-02,Ch 4.6,"SQLite cloud96.db contains 5 ORM tables; entities and quarantine_records populated by /ingest","5 tables (entities=55, evidences=0, audit_events=0)","backend/app/models/domain.py; report/evidence/E-SHOT-002.txt",VERIFIED_LIVE
+CLM-03,Ch 5.3,"FastAPI router exposes 10 application endpoints plus 4 OpenAPI/docs routes","/health,/ready,/metrics,/entities,/entities/{id},/entities/{id}/evidence,/o2/entities,/o2-cached/entities,/ingest,/admin/inject-fault","backend/app/api/v1/router.py; report/evidence/E-SHOT-003.txt",VERIFIED_LIVE
+CLM-04,Ch 6.2,"Primary backend unit & API tests pass","4/4 PASS","backend/tests/unit/test_backend_core.py; report/evidence/E-SHOT-009.txt",VERIFIED_LIVE
+CLM-05,Ch 6.2,"Frontend Vitest component tests pass","2/2 PASS (82 ms)","frontend/tests/components.test.tsx; report/evidence/E-SHOT-011.txt",VERIFIED_LIVE
+CLM-06,Ch 6.3,"Anti-leakage guard & Seed 999 oracle SHA-256 verification pass","3/3 PASS; SHA-256 721A9C00...DBBA","tests/test_leakage_guard.py; report/evidence/E-SHOT-009.txt; E-SHOT-014.txt",VERIFIED_LIVE
+CLM-07,Ch 6.3,"Primary CLOUD-96 pytest suite passes","20/20 PASS (33.42 s)","report/evidence/E-SHOT-009.txt",VERIFIED_LIVE
+CLM-08,Ch 6.4,"Live 3-server portal enters degraded-directory-down and recovers on MockDir restart","Healthy: 21A/27S/7O/0U; Degraded: 0A/27S/1O/27U; Recovered: 21A/27S/7O/0U","report/evidence/E-SHOT-002.txt; E-SHOT-005..008.png",VERIFIED_LIVE
+CLM-09,Ch 6.7,"Frontend TypeScript strict production build fails","8 TS6133 errors (exit code 2)","frontend/tsconfig.json; report/evidence/E-SHOT-011.txt",VERIFIED_LIVE_FAIL
+CLM-10,Ch 6.7,"Playwright E2E runner blocked by missing bundled Chromium binary","Exit code 1 (missing chromium_headless_shell-1255)","acceptance/kpi/run_e2e_screenshots.py; report/evidence/E-SHOT-013.txt",VERIFIED_BLOCKED
+CLM-11,Ch 6.7,"Ruff and Mypy static analysis findings","Ruff: 118 repo / 32 backend; Mypy: 13 errors in router.py","report/evidence/E-SHOT-012.txt",VERIFIED_LIVE
+CLM-12,Ch 7.3,"KPI-2 180-day accuracy on frozen Seed 999 with cluster bootstrap CI & 5-seed spread","86.47% vs 80.06% O2 (+6.41 pp); 95% CI [84.36%, 88.40%]; dev mean +6.42 pp","report/evidence/raw_results/kpi2_accuracy.json; E-SHOT-016.txt",VERIFIED_LIVE
+CLM-13,Ch 7.4,"KPI-4 fault recovery across 250 randomized events (Seed 505)","77.20% vs 32.00% O2 (+45.20 pp); designed 100.00%, unexpected 55.47%","report/evidence/raw_results/kpi4_recovery.json; E-SHOT-016.txt",VERIFIED_LIVE
+CLM-14,Ch 7.5,"KPI-5 50 req/s open-loop load error rate for 60 s (3,000 requests)","0.00% Final (0/3,000 fail) vs 89.13% O2-raw (2,674/3,000 fail); committed snapshot 78.60%","report/evidence/raw_results/kpi5_load_test.json; E-SHOT-018.txt",VERIFIED_LIVE
+CLM-15,Ch 7.5,"KPI-6 loopback socket p95 latency (35 trials, monotonic clock)","16.0 ms Final vs 62.0 ms O2-raw (ceiling 49.6 ms); committed snapshot 17.80 vs 82.25 ms","report/evidence/raw_results/kpi6_latency.json; E-SHOT-018.txt",VERIFIED_LIVE
+CLM-16,Ch 7.6,"KPI-1 & KPI-3 automated Rubric v1.2 pre-scores (provisional pending human raters)","KPI-1: 96.94 vs 76.85; KPI-3: 95.21 vs 57.75; Kappa: AWAITING_HUMAN_RATINGS","report/evidence/raw_results/kpi1_stale_rubric.json; kpi3_upkeep_rubric.json; E-SHOT-016.txt",VERIFIED_PROVISIONAL
+CLM-17,Ch 7.7,"O3 ablation & sensitivity on dev Seed 101 (computed vs hardcoded prose discrepancy)","Computed Full O3 3-wk = 83.72% (13.08% FPR); No hysteresis = 87.12%; script text claims 89.81%","report/evidence/raw_results/ablation.json; sensitivity.json; E-SHOT-017.txt",VERIFIED_LIVE
+CLM-18,Ch 7.8,"Legacy pytest suite status","38/38 PASS in 4 files; 1 collection error in test_o2_derivation.py","report/evidence/E-SHOT-010.txt",VERIFIED_LIVE

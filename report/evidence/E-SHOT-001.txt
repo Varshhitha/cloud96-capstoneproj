@@ -1,0 +1,26 @@
+Shot ID: E-SHOT-001
+Title: Environment Setup & Tool Versions
+Command: python --version && node --version && npm --version && git rev-parse --short HEAD && pip list | grep -E 'fastapi|uvicorn|sqlalchemy|pydantic|httpx|pytest|ruff|mypy|numpy|pandas|scikit'
+UTC Timestamp: 2026-11-25T04:17:04Z
+Git Commit: 1939105
+Tool Versions: Python 3.12.10; Node.js v22.12.0
+Exit Code: 0
+--- OUTPUT ---
+Python: 3.12.10
+Node: v22.12.0
+npm: 11.5.2
+Git: 1939105 master
+Key packages:
+  fastapi==0.165.0
+  uvicorn==0.54.0
+  sqlalchemy==2.1.9
+  pydantic==2.14.4
+  pydantic-settings==2.16.3
+  httpx==0.28.1
+  pytest==9.2.0
+  pytest-asyncio==1.5.0
+  ruff==0.17.6
+  mypy==2.4.1
+  numpy==2.5.5
+  pandas==3.1.1
+  scikit-learn==1.9.1

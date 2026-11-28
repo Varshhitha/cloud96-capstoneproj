@@ -1,0 +1,8 @@
+Shot ID: E-SHOT-007
+Title: Live Chrome capture of fail-closed UNKNOWN / degraded-directory-down banner after stopping Mock Directory (:8001)
+UTC Timestamp: 2026-11-25T04:27:00Z
+Git Commit: 1939105
+Tool Versions: Python 3.12.10; Node.js v22.12.0; System Chrome
+Exit Code: 0
+--- HEALTH ---
+{"status":"degraded","mode":"degraded-directory-down","database_connected":true,"directory_connected":false,"entities_count":55,"staleness_breakdown":{"ACTIVE":0,"STALE":27,"ORPHANED":1,"UNKNOWN":27},"timestamp":"2026-11-25T04:26:57.161842Z"}

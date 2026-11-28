@@ -1,0 +1,31 @@
+Shot ID: E-SHOT-018
+Title: HTTP Socket Latency (35 Trials) & 50 req/s Open-Loop Load Benchmark
+Command: python acceptance/kpi/http_load_test.py
+UTC Timestamp: 2026-11-25T04:20:35Z
+Git Commit: 1939105
+Tool Versions: Python 3.12.10; Node.js v22.12.0
+Exit Code: 0
+--- OUTPUT ---
+--- KPI-6 Latency Benchmarks (35 Trials, Monotonic Clock) ---
+1. Measuring O2-raw (un-materialized disk derivation): http://127.0.0.1:8000/o2/entities
+   O2-raw: p50=47.0ms, p95=62.0ms, p99=63.0ms
+2. Measuring O2-cached (materialized with TTL cache): http://127.0.0.1:8000/o2-cached/entities
+   O2-cached: p50=0.0ms, p95=16.0ms, p99=16.0ms
+3. Measuring Final System (materialized + multi-signal evidence): http://127.0.0.1:8000/entities
+   Final: p50=0.0ms, p95=16.0ms, p99=16.0ms
+
+--- KPI-5 Open-Loop Load Test (50 req/s for 60s = 3,000 requests) ---
+Open-loop load testing Final System: http://127.0.0.1:8000/entities
+Final System (50 QPS): Sent=3000, Done=3000, Fail=0, ErrorRate=0.0
+Open-loop load testing O2 Reference: http://127.0.0.1:8000/o2/entities
+O2 Reference (50 QPS): Sent=3000, Done=326, Fail=2674, ErrorRate=0.8913
+KPI-5 open-loop load test results saved.
+
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host

@@ -1,0 +1,59 @@
+Shot ID: E-SHOT-003
+Title: Backend Routes Inventory, /health, /metrics & Live HTTP Smoke Checks
+Command: curl -s http://127.0.0.1:8000/health && curl -s http://127.0.0.1:8000/metrics && smoke_checks
+UTC Timestamp: 2026-11-25T04:26:37Z
+Git Commit: 1939105
+Tool Versions: Python 3.12.10; Node.js v22.12.0
+Exit Code: 0
+--- OUTPUT ---
+Total FastAPI routes=14
+  GET,HEAD /openapi.json
+  GET,HEAD /docs
+  GET,HEAD /docs/oauth2-redirect
+  GET,HEAD /redoc
+  GET /health
+  GET /ready
+  GET /metrics
+  GET /entities
+  GET /o2/entities
+  GET /o2-cached/entities
+  GET /entities/{entity_id}
+  GET /entities/{entity_id}/evidence
+  POST /ingest
+  POST /admin/inject-fault
+
+=== GET /health ===
+{
+  "status": "healthy",
+  "mode": "full-operational",
+  "database_connected": true,
+  "directory_connected": true,
+  "entities_count": 55,
+  "staleness_breakdown": {
+    "ACTIVE": 21,
+    "STALE": 27,
+    "ORPHANED": 7,
+    "UNKNOWN": 0
+  },
+  "timestamp": "2026-11-25T04:26:26.601020Z"
+}
+
+=== GET /metrics (content-type: application/json) ===
+"# HELP catalogue_entities_total Total service entities in catalogue\n# TYPE catalogue_entities_total gauge\ncatalogue_entities_total 55\n# HELP catalogue_entities_active Active healthy service entities\n# TYPE catalogue_entities_active gauge\ncatalogue_entities_active 21\n# HELP catalogue_entities_stale Stale or decommissioned ghost service entiti
+
+=== Live HTTP Smoke Checks (15 passed) ===
+  GET /ready -> 200 OK
+  GET /health -> 200 OK
+  GET /metrics -> 200 OK
+  GET /entities?limit=5 -> 200 OK
+  GET /entities?state=STALE&limit=5 -> 200 OK
+  GET /entities?state=ORPHANED&limit=5 -> 200 OK
+  GET /entities?tier=TIER-1&limit=5 -> 200 OK
+  GET /entities?search=auth&limit=5 -> 200 OK
+  GET /entities/svc-auth -> 200 OK
+  GET /entities/svc-nonexistent-999 -> 404 OK
+  GET /entities/svc-auth/evidence -> 200 OK
+  GET /o2/entities -> 200 OK
+  GET /o2-cached/entities -> 200 OK
+  GET MockDir/groups/payments/members -> 200 OK
+  GET MockDir/users/nonexistent@example.org -> 404 OK

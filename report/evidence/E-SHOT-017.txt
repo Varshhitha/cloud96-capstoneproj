@@ -1,0 +1,24 @@
+Shot ID: E-SHOT-017
+Title: O3 Ablation & Sensitivity Analysis (Dev Partition Seed 101)
+Command: python acceptance/kpi/o3_ablation_sensitivity.py
+UTC Timestamp: 2026-11-25T04:20:34Z
+Git Commit: 1939105
+Tool Versions: Python 3.12.10; Node.js v22.12.0
+Exit Code: 0
+--- OUTPUT ---
+--- Running O3 Ablation on DEV Partition ---
+--- Running O3 Sensitivity on DEV Partition ---
+O3 ablation and sensitivity analysis complete and saved to acceptance/results/o3/.
+=== Ablation Computed Results (Seed 101, N=1560) ===
+  Full O3 Model (Ingress + Pods + Heartbeat + Hysteresis): acc=83.72%, fpr=13.08%, fnr=3.21%
+  Drop Ingress QPS (Pods + Heartbeat + Hysteresis): acc=83.72%, fpr=13.08%, fnr=3.21%
+  Drop Healthy Pods (Ingress + Heartbeat + Hysteresis): acc=83.65%, fpr=13.14%, fnr=3.21%
+  Drop Heartbeat Liveness (Ingress + Pods + Hysteresis): acc=83.72%, fpr=13.08%, fnr=3.21%
+  Drop Hysteresis Smoothing (Raw Instant Thresholding): acc=87.12%, fpr=10.38%, fnr=2.5%
+  Naive O2 Baseline (Heartbeat Only, No Hysteresis): acc=86.79%, fpr=10.71%, fnr=2.5%
+=== Hysteresis Window Sensitivity (Seed 101) ===
+  window_size_1_days: acc=87.12%, fpr=10.38%, fnr=2.5%
+  window_size_2_days: acc=86.41%, fpr=10.38%, fnr=3.21%
+  window_size_3_days: acc=83.72%, fpr=13.08%, fnr=3.21%
+  window_size_5_days: acc=80.96%, fpr=15.13%, fnr=3.91%
+  window_size_7_days: acc=79.55%, fpr=15.13%, fnr=5.32%

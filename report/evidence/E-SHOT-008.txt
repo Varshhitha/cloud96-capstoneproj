@@ -1,0 +1,8 @@
+Shot ID: E-SHOT-008
+Title: Live Chrome capture after restarting Mock Directory (:8001) and recovering full-operational state
+UTC Timestamp: 2026-11-25T04:27:24Z
+Git Commit: 1939105
+Tool Versions: Python 3.12.10; Node.js v22.12.0; System Chrome
+Exit Code: 0
+--- HEALTH ---
+{"status":"healthy","mode":"full-operational","database_connected":true,"directory_connected":true,"entities_count":55,"staleness_breakdown":{"ACTIVE":21,"STALE":27,"ORPHANED":7,"UNKNOWN":0},"timestamp":"2026-11-25T04:27:21.581552Z"}

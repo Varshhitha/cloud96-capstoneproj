@@ -1,0 +1,33 @@
+Shot ID: E-SHOT-011
+Title: Frontend Component Tests (Vitest) & Production Build (tsc + vite)
+Command: cd frontend && npm test && npm run build
+UTC Timestamp: 2026-11-25T04:20:19Z
+Git Commit: 1939105
+Tool Versions: Python 3.12.10; Node.js v22.12.0
+Exit Code: 2
+--- OUTPUT ---
+> cloud96-frontend@1.0.0 test
+> vitest run
+
+
+ RUN  v1.6.1 /workspace/cloud96/frontend
+
+ ✓ tests/components.test.tsx  (2 tests) 82ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  09:50:20
+   Duration  9.02s (transform 124ms, setup 0ms, collect 1.95s, tests 82ms, environment 4.22s, prepare 2.24s)
+
+
+> cloud96-frontend@1.0.0 build
+> tsc && vite build
+
+src/App.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/components/EntityModal.tsx(2,13): error TS6133: 'Server' is declared but its value is never read.
+src/components/EntityModal.tsx(2,21): error TS6133: 'Activity' is declared but its value is never read.
+src/components/EntityModal.tsx(2,31): error TS6133: 'UserCheck' is declared but its value is never read.
+src/components/EntityModal.tsx(2,55): error TS6133: 'CheckCircle2' is declared but its value is never read.
+src/components/EntityModal.tsx(2,69): error TS6133: 'AlertTriangle' is declared but its value is never read.
+src/components/EntityModal.tsx(2,84): error TS6133: 'ExternalLink' is declared but its value is never read.
+src/components/EntityModal.tsx(12,9): error TS6133: 'isOrphaned' is declared but its value is never read.

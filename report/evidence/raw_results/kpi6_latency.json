@@ -1,0 +1,36 @@
+{
+  "metric": "KPI-6 Request Latency p95",
+  "evaluation_environment": "Real HTTP Socket (127.0.0.1:8000, Monotonic Clock, Docker Envelope Limits 1 CPU, 512MB RAM)",
+  "trials": 35,
+  "warmup": 10,
+  "o2_raw_baseline": {
+    "description": "O2 reference derivation re-parsing 60 YAMLs and 60 git logs from disk per request",
+    "latency_p50_ms": 47.0,
+    "latency_p95_ms": 62.0,
+    "latency_p99_ms": 63.0,
+    "failures": 0
+  },
+  "o2_cached_baseline": {
+    "description": "O2 derivation with in-memory TTL caching (materialized), omitting O3/O4 signals",
+    "latency_p50_ms": 0.0,
+    "latency_p95_ms": 16.0,
+    "latency_p99_ms": 16.0,
+    "failures": 0
+  },
+  "final_system": {
+    "description": "Integrated system with materialized SQLite storage, multi-signal evidence, and circuit breaker cache",
+    "latency_p50_ms": 0.0,
+    "latency_p95_ms": 16.0,
+    "latency_p99_ms": 16.0,
+    "failures": 0
+  },
+  "specification_target_comparison": {
+    "primary_spec_target": "Final System p95 <= 0.80 x O2-raw Baseline",
+    "o2_raw_p95_ms": 62.0,
+    "ceiling_target_ms": 49.6,
+    "achieved_final_p95_ms": 16.0,
+    "primary_target_met": true,
+    "secondary_comparison_note": "Against O2-cached (16.0 ms), the Final System (16.0 ms) operates within parity (+0.0 ms) while evaluating full multi-signal provenance and circuit breaker protection."
+  },
+  "target_met": true
+}

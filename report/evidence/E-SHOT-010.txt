@@ -1,0 +1,113 @@
+Shot ID: E-SHOT-010
+Title: Legacy Prototype Pytest Suites
+Command: python -m pytest tests/test_o2_baseline.py tests/test_o3_design.py tests/test_integration.py tests/acceptance/test_kpi_acceptance.py -v && python -m pytest tests/test_o2_derivation.py -v
+UTC Timestamp: 2026-11-25T04:17:44Z
+Git Commit: 1939105
+Tool Versions: Python 3.12.10; Node.js v22.12.0
+Exit Code: 0
+--- OUTPUT ---
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- python
+cachedir: .pytest_cache
+metadata: {'Python': '3.12.10', 'Platform': 'Windows-11-10.0.26200-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'asyncio': '1.5.0', 'json-report': '1.5.0', 'metadata': '3.1.1'}, 'JAVA_HOME': 'C:\\Program Files\\Java\\jdk-21'}
+rootdir: /workspace/cloud96
+configfile: pytest.ini
+plugins: anyio-4.16.0, asyncio-1.5.0, json-report-1.5.0, metadata-3.1.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 38 items
+
+tests/test_o2_baseline.py::TestOwnerFlags::test_departed_alice_flagged PASSED [  2%]
+tests/test_o2_baseline.py::TestOwnerFlags::test_departed_carol_flagged PASSED [  5%]
+tests/test_o2_baseline.py::TestOwnerFlags::test_departed_frank_flagged PASSED [  7%]
+tests/test_o2_baseline.py::TestOwnerFlags::test_active_bob_not_flagged PASSED [ 10%]
+tests/test_o2_baseline.py::TestOwnerFlags::test_active_grace_not_flagged PASSED [ 13%]
+tests/test_o2_baseline.py::TestServiceFlags::test_retired_notification_flagged PASSED [ 15%]
+tests/test_o2_baseline.py::TestServiceFlags::test_stale_legacy_reports_flagged PASSED [ 18%]
+tests/test_o2_baseline.py::TestServiceFlags::test_active_payments_not_stale PASSED [ 21%]
+tests/test_o2_baseline.py::TestKPI::test_precision_above_threshold PASSED [ 23%]
+tests/test_o2_baseline.py::TestKPI::test_recall_above_threshold PASSED   [ 26%]
+tests/test_o2_baseline.py::TestKPI::test_f1_reported PASSED              [ 28%]
+tests/test_o2_baseline.py::TestKPI::test_latency_under_1s PASSED         [ 31%]
+tests/test_o3_design.py::TestMLFlags::test_flags_generated PASSED        [ 34%]
+tests/test_o3_design.py::TestMLFlags::test_flags_have_probabilities PASSED [ 36%]
+tests/test_o3_design.py::TestMLFlags::test_flags_have_top_features PASSED [ 39%]
+tests/test_o3_design.py::TestAblation::test_hybrid_beats_rule_only PASSED [ 42%]
+tests/test_o3_design.py::TestAblation::test_ml_only_beats_rule_only PASSED [ 44%]
+tests/test_o3_design.py::TestKPI::test_precision_above_threshold PASSED  [ 47%]
+tests/test_o3_design.py::TestKPI::test_recall_above_threshold PASSED     [ 50%]
+tests/test_o3_design.py::TestKPI::test_f1_above_baseline PASSED          [ 52%]
+tests/test_o3_design.py::TestKPI::test_latency_reasonable PASSED         [ 55%]
+tests/test_integration.py::TestO2O3Integration::test_o3_detects_all_o2_high_severity PASSED [ 57%]
+tests/test_integration.py::TestO2O3Integration::test_o3_f1_exceeds_o2 PASSED [ 60%]
+tests/test_integration.py::TestFixtures::test_catalogue_has_ground_truth PASSED [ 63%]
+tests/test_integration.py::TestFixtures::test_hr_all_have_status PASSED  [ 65%]
+tests/test_integration.py::TestDegradedMode::test_o2_produces_flags_standalone PASSED [ 68%]
+tests/test_integration.py::TestDegradedMode::test_o2_latency_under_500ms PASSED [ 71%]
+tests/acceptance/test_kpi_acceptance.py::TestKPI1_DepartedOwnerPrecision::test_o2_precision_kpi1 PASSED [ 73%]
+tests/acceptance/test_kpi_acceptance.py::TestKPI1_DepartedOwnerPrecision::test_o3_precision_kpi1 PASSED [ 76%]
+tests/acceptance/test_kpi_acceptance.py::TestKPI2_StaleServiceRecall::test_o2_recall_kpi2 PASSED [ 78%]
+tests/acceptance/test_kpi_acceptance.py::TestKPI2_StaleServiceRecall::test_o3_recall_kpi2 PASSED [ 81%]
+tests/acceptance/test_kpi_acceptance.py::TestKPI3_ModelLift::test_f1_lift PASSED [ 84%]
+tests/acceptance/test_kpi_acceptance.py::TestKPI4_Latency::test_o3_latency PASSED [ 86%]
+tests/acceptance/test_kpi_acceptance.py::TestKPI4_Latency::test_o2_degraded_latency PASSED [ 89%]
+tests/acceptance/test_kpi_acceptance.py::TestKPI5_FaultRecovery::test_degraded_mode_flags_known_bad PASSED [ 92%]
+tests/acceptance/test_kpi_acceptance.py::TestKPI5_FaultRecovery::test_degraded_mode_no_crash PASSED [ 94%]
+tests/acceptance/test_kpi_acceptance.py::TestKPI6_NegativeTests::test_payments_not_flagged_o2 PASSED [ 97%]
+tests/acceptance/test_kpi_acceptance.py::TestKPI6_NegativeTests::test_admin_not_flagged_o2 PASSED [100%]
+
+============================== warnings summary ===============================
+tests/test_o3_design.py::TestMLFlags::test_flags_generated
+tests/test_integration.py::TestO2O3Integration::test_o3_detects_all_o2_high_severity
+tests/test_integration.py::TestO2O3Integration::test_o3_f1_exceeds_o2
+tests/acceptance/test_kpi_acceptance.py::TestKPI1_DepartedOwnerPrecision::test_o3_precision_kpi1
+  $VENV\Lib\site-packages\sklearn\model_selection\_split.py:812: UserWarning: The least populated class in y has only 4 members, which is less than n_splits=5.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 38 passed, 4 warnings in 42.07s =======================
+
+--- Legacy test_o2_derivation.py ---
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- python
+cachedir: .pytest_cache
+metadata: {'Python': '3.12.10', 'Platform': 'Windows-11-10.0.26200-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'asyncio': '1.5.0', 'json-report': '1.5.0', 'metadata': '3.1.1'}, 'JAVA_HOME': 'C:\\Program Files\\Java\\jdk-21'}
+rootdir: /workspace/cloud96
+configfile: pytest.ini
+plugins: anyio-4.16.0, asyncio-1.5.0, json-report-1.5.0, metadata-3.1.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 0 items / 1 error
+
+=================================== ERRORS ====================================
+________________ ERROR collecting tests/test_o2_derivation.py _________________
+ImportError while importing test module '/workspace/cloud96\tests\test_o2_derivation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+$VENV\Lib\site-packages\_pytest\python.py:528: in importtestmodule
+    mod = import_path(
+$VENV\Lib\site-packages\_pytest\pathlib.py:640: in import_path
+    importlib.import_module(module_name)
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:935: in _load_unlocked
+    ???
+$VENV\Lib\site-packages\_pytest\assertion\rewrite.py:185: in exec_module
+    exec(co, module.__dict__)
+tests\test_o2_derivation.py:10: in <module>
+    from src.simulator.rubric_evaluator import score_kpi1_entity, compute_cohens_kappa
+E   ModuleNotFoundError: No module named 'src.simulator'
+=========================== short test summary info ===========================
+ERROR tests/test_o2_derivation.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+============================== 1 error in 0.47s ===============================
+
+$VENV\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))

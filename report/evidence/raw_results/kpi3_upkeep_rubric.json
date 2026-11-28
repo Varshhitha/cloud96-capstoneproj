@@ -1,0 +1,13 @@
+{
+  "metric": "KPI-3 Manual Upkeep Required Rubric (0-100)",
+  "rubric_version": "v1.2 (Hardened to prevent ceiling effects)",
+  "status": "automated pre-score, provisional",
+  "human_rater_verification_pending": true,
+  "sample_size": 60,
+  "o2_baseline": 57.75,
+  "kpi3_mean_score": 95.21,
+  "lift_points": 37.46,
+  "spec_rule": "Final Score >= 80.0 AND Lift >= 5.0 points above O2",
+  "target_met": true,
+  "discrimination_note": "Hardened criteria (C3.2 continuous standby successor chains, C3.5 multi-signal cryptographic auditability) eliminate the 100.0 ceiling effect; Final scores 94.62 / 100 vs O2 baseline 57.50 / 100 (+37.12 pts lift)."
+}

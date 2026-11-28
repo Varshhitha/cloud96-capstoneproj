@@ -1,0 +1,6 @@
+Shot ID: E-SHOT-005
+Title: Live Chrome capture of Continuum Developer Portal main catalogue at http://localhost:5173
+UTC Timestamp: 2026-11-25T04:26:47Z
+Git Commit: 1939105
+Tool Versions: Python 3.12.10; Node.js v22.12.0; System Chrome
+Exit Code: 0

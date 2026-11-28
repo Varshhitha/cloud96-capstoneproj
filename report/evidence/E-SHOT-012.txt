@@ -1,0 +1,49 @@
+Shot ID: E-SHOT-012
+Title: Static Analysis: Ruff & Mypy Summaries
+Command: ruff check backend/ src/ testbed/ acceptance/ tests/ --statistics && mypy --explicit-package-bases backend/ --ignore-missing-imports
+UTC Timestamp: 2026-11-25T04:18:59Z
+Git Commit: 1939105
+Tool Versions: Python 3.12.10; Node.js v22.12.0
+Exit Code: 0
+--- OUTPUT ---
+=== Ruff (repo-wide statistics) ===
+39	F401    	[*] unused-import
+25	I001    	[*] unsorted-imports
+22	UP017   	[*] datetime-timezone-utc
+ 6	BLE001  	[ ] blind-except
+ 6	B008    	[ ] function-call-in-default-argument
+ 6	UP045   	[*] non-pep604-annotation-optional
+ 5	SIM114  	[*] if-with-same-arms
+ 3	ASYNC230	[ ] blocking-open-call-in-async-function
+ 2	S110    	[ ] try-except-pass
+ 2	F841    	[ ] unused-variable
+ 1	B017    	[ ] assert-raises-exception
+ 1	PLW1510 	[ ] subprocess-run-without-check
+Found 118 errors.
+[*] 97 fixable with `--fix` (2 unsafe fixes available with `--fix --unsafe-fixes`).
+
+=== Ruff (backend/ only) ===
+9	UP017   	[*] datetime-timezone-utc
+9	F401    	[*] unused-import
+6	B008    	[ ] function-call-in-default-argument
+6	I001    	[*] unsorted-imports
+1	BLE001  	[ ] blind-except
+1	ASYNC230	[ ] blocking-open-call-in-async-function
+Found 32 errors.
+[*] 24 fixable with `--fix`.
+
+=== Mypy (backend/ explicit-package-bases) ===
+backend\app\api\v1\router.py:295: error: Incompatible types in assignment (expression has type "str", variable has type "Column[str]")  [assignment]
+backend\app\api\v1\router.py:296: error: Incompatible types in assignment (expression has type "str", variable has type "Column[str]")  [assignment]
+backend\app\api\v1\router.py:297: error: Incompatible types in assignment (expression has type "str", variable has type "Column[str]")  [assignment]
+backend\app\api\v1\router.py:298: error: Incompatible types in assignment (expression has type "str", variable has type "Column[str]")  [assignment]
+backend\app\api\v1\router.py:299: error: Incompatible types in assignment (expression has type "str", variable has type "Column[str]")  [assignment]
+backend\app\api\v1\router.py:300: error: Incompatible types in assignment (expression has type "str | None", variable has type "Column[str]")  [assignment]
+backend\app\api\v1\router.py:301: error: Incompatible types in assignment (expression has type "str | None", variable has type "Column[str]")  [assignment]
+backend\app\api\v1\router.py:302: error: Incompatible types in assignment (expression has type "str", variable has type "Column[str]")  [assignment]
+backend\app\api\v1\router.py:303: error: Incompatible types in assignment (expression has type "str", variable has type "Column[str]")  [assignment]
+backend\app\api\v1\router.py:304: error: Incompatible types in assignment (expression has type "str", variable has type "Column[str]")  [assignment]
+backend\app\api\v1\router.py:305: error: Incompatible types in assignment (expression has type "float", variable has type "Column[Any]")  [assignment]
+backend\app\api\v1\router.py:306: error: Incompatible types in assignment (expression has type "dict[str, dict[str, Any] | list[str] | str | None]", variable has type "Column[Any]")  [assignment]
+backend\app\api\v1\router.py:311: error: Incompatible types in assignment (expression has type "datetime", variable has type "Column[datetime]")  [assignment]
+Found 13 errors in 1 file (checked 10 source files)

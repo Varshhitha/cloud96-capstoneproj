@@ -1,0 +1,16 @@
+{
+  "metric": "KPI-1 Stale Entries Detected Rubric (0-100)",
+  "rubric_version": "v1.2 (Hardened)",
+  "status": "automated pre-score, provisional",
+  "human_rater_verification_pending": true,
+  "sample_size": 60,
+  "o2_baseline": 76.85,
+  "kpi1_mean_score": 96.94,
+  "lift_points": 20.09,
+  "spec_rule": "Final Score >= 80.0 AND Lift >= 5.0 points above O2",
+  "target_met": true,
+  "per_condition": {
+    "active_services_mean (n=45)": 95.63,
+    "ghost_services_mean (n=15)": 100.0
+  }
+}
